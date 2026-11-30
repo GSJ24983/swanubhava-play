@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="Puppeteer engine v0.6">
+<meta name="generator" content="Puppeteer engine v0.7">
 <meta name="robots" content="noindex, nofollow">
 <title>Holding a view under pressure - Roll it back by tonight</title>
 <style>
@@ -270,6 +270,44 @@ figure.blk.img .b-cap{font-weight:400;margin:8px 6px 2px}
 .send .sm{font-size:12.5px;color:var(--mute);margin:8px 0 0}
 .send .callout{display:flex;gap:11px;align-items:center;margin-top:14px;padding:11px 14px;border-radius:10px;background:rgba(242,193,78,.13);border:1px solid var(--gold);color:var(--ink);font-size:14.5px;line-height:1.45}
 .send .callout svg{flex:none;color:var(--gold)}.send .callout b{color:var(--gold)}.send .callout .arr{margin-left:auto;font-size:20px;font-weight:700;color:var(--gold)}
+/* v0.7: Rearview - look back without going back */
+.aff button.rvb{border-color:var(--gold);color:var(--gold)}
+.aff button.rvb:hover{background:var(--gold);color:var(--deep)}
+.aff button.rvb.pulse{animation:rvpulse 1.6s ease-out infinite}
+@keyframes rvpulse{0%{box-shadow:0 0 0 0 rgba(242,193,78,.65)}70%{box-shadow:0 0 0 12px rgba(242,193,78,0)}100%{box-shadow:0 0 0 0 rgba(242,193,78,0)}}
+@media (prefers-reduced-motion:reduce){.aff button.rvb.pulse{animation:none;box-shadow:0 0 0 3px var(--gold)}}
+.rvtip{position:relative;max-width:420px;margin:-4px 0 16px auto;border:1px solid var(--gold);background:var(--surface);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.5;color:var(--body);box-shadow:0 10px 26px -14px #000}
+.rvtip:before{content:'';position:absolute;top:-7px;right:34px;width:12px;height:12px;background:var(--surface);border-left:1px solid var(--gold);border-top:1px solid var(--gold);transform:rotate(45deg)}
+.rvtip b{display:block;color:var(--gold);font-size:13px;margin-bottom:3px}
+.rvtip .row{display:flex;gap:8px;margin-top:9px}
+.rvtip button{border-radius:8px;padding:7px 12px;font-size:13.5px;font-weight:650;cursor:pointer;font-family:inherit}
+.rvtip .y{background:var(--gold);border:0;color:#2A1E00}.rvtip .n{background:none;border:1px solid var(--line);color:var(--ink)}
+.rvov{position:fixed;inset:0;z-index:50;background:rgba(10,8,22,.62);display:flex;align-items:center;justify-content:center;padding:18px}
+.rvsh{background:var(--deep);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;width:100%;max-width:780px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 30px 60px -20px #000}
+.rvhd{display:flex;gap:12px;align-items:flex-start;padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+.rvhd h3{font-family:var(--serif);font-size:20px;margin:0;color:var(--ink)}
+.rvhd p{margin:2px 0 0;font-size:13.5px;color:var(--mute)}
+.rvx{margin-left:auto;flex:none;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 13px;font-size:14px;cursor:pointer;font-family:inherit}
+.rvbd{overflow:auto;padding:6px 18px 18px;-webkit-overflow-scrolling:touch}
+.rvg{padding:12px 0;border-bottom:1px dashed var(--line)}.rvg:last-child{border-bottom:0}
+.rvl{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.rvl i{font-style:normal;color:var(--mute);text-transform:none;letter-spacing:0;font-weight:600;margin-left:6px}
+.rvg .stext{font-size:16px;margin:0 0 10px}.rvg figure.blk{margin-bottom:10px}
+.rvg figure.blk.img img{cursor:zoom-in}
+.rvg .you{border-left:3px solid var(--gold);background:var(--surface);border-radius:0 9px 9px 0;padding:9px 13px;font-size:15.5px;color:var(--ink);margin:0 0 8px}
+.rvg .you small{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.rvg ul.fl{margin-top:2px}
+.rvzoom{position:fixed;inset:0;z-index:60;background:rgba(6,5,14,.92);overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:16px;cursor:zoom-out}
+.rvzoom img{max-width:none;width:min(1600px,200%);height:auto;border-radius:6px}
+@media (min-width:900px){.rvzoom img{width:min(1600px,96vw)}}
+.rvzoom span{position:fixed;top:10px;right:12px;background:var(--gold);color:#2A1E00;font-weight:700;border-radius:8px;padding:6px 11px;font-size:13px}
+.rvnote{font-size:12.5px;color:var(--mute);margin:-4px 0 10px}
+@media (max-width:760px){.rvov{align-items:flex-end;padding:0}.rvsh{max-height:90vh;border-radius:16px 16px 0 0}}
+/* v0.7: leaving the page */
+.lvbox{max-width:460px}.lvbox .rvbd{padding:14px 18px 18px;font-size:15.5px;line-height:1.55;color:var(--body)}
+.lvbox .row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.lvbox .stay{background:var(--coral);color:var(--onCoral);border:0;border-radius:9px;padding:10px 16px;font-weight:650;font-size:15px;cursor:pointer;font-family:inherit}
+.lvbox .go{background:none;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:10px 16px;font-size:15px;cursor:pointer;font-family:inherit}
 </style>
 </head>
 <body>
@@ -284,7 +322,7 @@ figure.blk.img .b-cap{font-weight:400;margin:8px 6px 2px}
       <rect x="24.5" y="21" width="7" height="7" rx="1.4" transform="rotate(45 28 24.5)" fill="#F2C14E"/>
     </svg>
     <h1 id="deckTitle">The Puppeteer</h1>
-    <span class="sub" title="Puppeteer engine v0.6">Learn by deciding</span>
+    <span class="sub" title="Puppeteer engine v0.7">Learn by deciding</span>
     <button class="themeBtn" id="themeBtn" title="Switch theme" aria-label="Switch theme">
       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9">
         <circle cx="12" cy="12" r="4.4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/>
@@ -311,487 +349,7 @@ figure.blk.img .b-cap{font-weight:400;margin:8px 6px 2px}
 /* =====================================================================
    THE PUPPETEER - player engine. Frozen. Content lives in DATA below.
    ===================================================================== */
-var DATA = {
- "deckTitle": "Holding a view under pressure",
- "scenarios": [
-  {
-   "anchor": "Challenges assumptions, reframes and holds a point of view",
-   "behaviour": "goes to root cause",
-   "blurb": "The checkout redesign went live on Wednesday and payment failures jumped from 0.8% to 6.2%. The sponsor wants a rollback tonight. The dashboard says something else. One dashboard to read, two decisions and one mail, about 20 minutes.",
-   "endings": {
-    "good": {
-     "moral": "You know your case is strong when someone else can make it without you in the room.",
-     "revealed": [],
-     "scene": "launch",
-     "step": 7,
-     "title": "She forwards it",
-     "verdict": "**Consequences:** \n- Meera forwards your mail to the exec thread at 1:40 pm, well before the six o'clock meeting. \n- Dev withdraws the rollback ticket and routes traffic to Orbis by 3:30 pm. \n- By 5 pm the failure rate is back near 1%, and your update says so. \n- Sana's note to Kestrel gets an answer the next morning: a timeout on their gateway. \n- Meera says nothing more about the redesign, which is how you know it is fine.\n\n**What made the difference:** \n- The cues were there before anyone asked for a rollback: Sana's 'noisy since Monday night', and the completion tile on the dashboard. \n- You did not agree and you did not argue. You asked for time, said what you would bring, and checked. \n- Meera heard it first, privately, and then the group heard it from her."
-    },
-    "partial": {
-     "moral": "A rollback is only cheap if the problem is in the release you roll back.",
-     "revealed": [],
-     "scene": "storm",
-     "step": 7,
-     "title": "The rollback happened but the problem did not disappear",
-     "verdict": "**Consequences:** \n- Meera could not forward what you wrote, so the revert shipped at 8:00 pm. \n- At 8:00 am the next morning, failures were still about 6%. \n- Dev's team had lost two days to the revert and the retest. \n- Kestrel's timeouts ran another 18 hours with nobody telling them. \n- The real problem - one supplier failing while a second sat idle - went unchecked for a week.\n\n**What slipped:** \n- Your mail was missing at least one of: a fact she could check that rules out the new page, the numbers, the fix, or who chases the supplier and when she hears next. \n- Evidence she can check beats confidence she has to trust."
-    }
-   },
-   "hideArt": true,
-   "highlight": false,
-   "id": "new-roll-it-back",
-   "kicker": "Holding a view when the sponsor has decided",
-   "meta": "20 min - 1 read, 2 decisions, 1 written",
-   "nodes": {
-    "brief": {
-     "blocks": [
-      {
-       "alt": "Bazaarly marketplace performance dashboard: payment failures at 6.2% against 0.8% last week, the failure trend from Monday 6 pm to Thursday 10 am with go-live marked on Wednesday 9 am, and completion at 68.4%",
-       "at": "top",
-       "caption": "",
-       "src": "https://gsj24983.github.io/puppeteer-sbl/images/rollback/Exec_dashboard.png",
-       "type": "image"
-      }
-     ],
-     "eyebrow": "Briefing",
-     "media": [],
-     "scene": "office",
-     "step": 1,
-     "text": "Meera sends a high-priority message in the team chat, with the dashboard above.\n\n- **Meera:** \"Why has payment failure been at **6.2%** since yesterday's go-live? I have the exec meeting at 6 pm and need an update. Is the redesign causing it?\"\n\n- **Dev:** \"Need to investigate. The new page does add one extra call to the payment service, so it could be that.\"\n\n- **Sana:** \"Let's analyse this on priority. The payment supplier channel has been noisy since Monday night, but it is always a bit noisy.\"\n\n- **Meera:** \"Pulling you all on a call now.\"",
-     "title": "Thursday, 10:30 am",
-     "to": "n1",
-     "type": "narrative"
-    },
-    "intro": {
-     "blocks": [
-      {
-       "at": "bottom",
-       "people": [
-        {
-         "lines": "Sponsor who owns the order completion uplift",
-         "name": "Meera Kulkarni",
-         "role": "VP of Product"
-        },
-        {
-         "lines": "Tech partner for the checkout redesign",
-         "name": "Dev Rao",
-         "role": "Engineering Lead"
-        },
-        {
-         "lines": "Manages the relationship with the payment suppliers",
-         "name": "Sana Iyer",
-         "role": "Payments Ops"
-        }
-       ],
-       "title": "Stakeholders",
-       "type": "people"
-      }
-     ],
-     "eyebrow": "Before you start",
-     "media": [],
-     "scene": "data",
-     "step": 0,
-     "text": "Bazaarly is an online marketplace built for everyday shopping across electronics, home goods, fashion, and groceries. The marketplace follows the standard Look-to-Book flow: Search - Details - Checkout.\n\nYou are the associate PM on Bazaarly's checkout redesign. It went live Wednesday at 9:00 am. \n\n**Note:** the company and the numbers are made up. The pattern is not.",
-     "title": "What is this scenario about?",
-     "to": "brief",
-     "type": "narrative"
-    },
-    "mail": {
-     "coachLead": "She cannot forward your confidence, only your evidence. To make this mail forwardable, it needs ",
-     "criteria": [
-      {
-       "coach": "a fact she can check that rules out the new page - the supplier's timeouts began on Monday evening, about a day and a half before go-live, so she can verify it on the dashboard herself instead of taking the designer's word",
-       "hint": "ui ruled out with a checkable fact",
-       "keywords": [
-        "before the new checkout",
-        "before the new ui",
-        "before the new page",
-        "before go live",
-        "before it went live",
-        "before we shipped",
-        "before the redesign",
-        "before the release",
-        "before the launch",
-        "before wednesday",
-        "since monday",
-        "monday evening",
-        "monday night",
-        "day and a half",
-        "36 hours",
-        "39 hours",
-        "started rising before",
-        "began rising before",
-        "started climbing before",
-        "failures started before",
-        "predates",
-        "timing doesn t",
-        "timing does not",
-        "doesn t line up",
-        "does not line up",
-        "completion is up",
-        "completion on the new page",
-        "completion rose",
-        "68 4",
-        "66 1",
-        "see for yourself",
-        "open the dashboard",
-        "not asking you to trust me",
-        "pre go live",
-        "pre launch",
-        "pre release",
-        "prior to go live",
-        "mon eve",
-        "mon night",
-        "completion up"
-       ],
-       "label": "Rules out the new page with a fact she can check"
-      },
-      {
-       "coach": "the numbers she will repeat at six o'clock - 0.8% to 6.2%, and 91% on one supplier's timeout code - because without them the mail reads as your opinion against hers",
-       "hint": "numbers given",
-       "keywords": [
-        "91",
-        "6 2",
-        "0 8",
-        "from 0 8",
-        "to 6 2",
-        "68 4",
-        "66 1",
-        "kestrel",
-        "timeout code",
-        "one code",
-        "same timeout",
-        "single supplier",
-        "one supplier",
-        "one payment supplier",
-        "supplier s timeout",
-        "timeouts from",
-        "of the failures carry",
-        "of failures carry"
-       ],
-       "label": "States what the data says, with numbers"
-      },
-      {
-       "coach": "what happens instead of the revert - the second supplier is configured and takes no traffic, so routing to it is the move, and without it the rollback ticket is the only action on the table",
-       "hint": "fix named",
-       "keywords": [
-        "second supplier",
-        "second payment",
-        "second provider",
-        "second gateway",
-        "orbis",
-        "fail over",
-        "failover",
-        "route traffic",
-        "reroute",
-        "re route",
-        "rerouting",
-        "switch traffic",
-        "shift traffic",
-        "move traffic",
-        "send traffic",
-        "divert",
-        "configured but",
-        "not in use",
-        "not receiving traffic",
-        "no traffic",
-        "enable the second",
-        "turn on the second",
-        "backup supplier",
-        "secondary supplier",
-        "fallback supplier"
-       ],
-       "label": "Names the fix or mitigation"
-      },
-      {
-       "coach": "who is raising it with the supplier and when she hears next, because a rollback changes nothing on Kestrel's side and the timeouts carry on with no one telling them",
-       "hint": "supplier chased, next update promised",
-       "keywords": [
-        "raised with kestrel",
-        "raising it with kestrel",
-        "raising the incident",
-        "raised the incident",
-        "incident with kestrel",
-        "contacted kestrel",
-        "contacting kestrel",
-        "asked kestrel",
-        "chasing kestrel",
-        "chasing the supplier",
-        "written to the supplier",
-        "written to kestrel",
-        "writing to kestrel",
-        "account manager",
-        "supplier incident",
-        "opened a ticket with",
-        "escalat",
-        "next update",
-        "i ll update you",
-        "i will update you",
-        "update you at",
-        "update you by",
-        "update you before",
-        "i ll report back",
-        "will report back",
-        "follow up at",
-        "raise with kestrel",
-        "sana to raise",
-        "sana raising",
-        "sana chasing",
-        "sana to chase",
-        "chase kestrel",
-        "ticket with kestrel",
-        "tell kestrel",
-        "update at 5",
-        "update by 5",
-        "5 pm update",
-        "5pm update",
-        "report back by",
-        "back to you by"
-       ],
-       "label": "Closes the loop with the supplier and promises the next update"
-      }
-     ],
-     "eyebrow": "Thursday, 1 pm",
-     "model": "Meera - short answer: the checkout is not what broke payments, and rolling back will not fix it. \n\nYou can check the dashboard. Kestrel Pay's timeout failures started rising on Monday evening, about a day and a half before the new checkout went live, and completion on the new page is 68.4% against 66.1% on the old one.\n\nFour numbers you can forward: failures went from 0.8% to 6.2%; 91% of them carry one Kestrel timeout code; the rise started before go-live; completion is up.\n\nProposal: \n- Dev routes traffic to Orbis this afternoon - it is our second supplier, configured but not in use - and we hold the rollback. \n- Sana is raising the incident with Kestrel now. \n- My next update to you is at 5 pm, before your meeting, with the failure rate after rerouting. \n\nI don't know yet why Kestrel is timing out; that part is theirs.",
-     "modelExplain": "This covers all four. It <b>rules out the new page</b> with a timing fact she can open and check, not by asserting. It <b>gives her the numbers</b> as four lines she can forward. It <b>names the mitigation</b> (route to Orbis) and <b>closes the loop</b>: who is chasing Kestrel and when she hears next. The last line admits what is still unknown. Edit it, or submit it as it is to see the grade.",
-     "pass": 4,
-     "passNote": "A fact she can check, the numbers, the fix, and who chases Kestrel. She can forward that without you in the room.",
-     "placeholder": "Meera - short answer: ...",
-     "question": "How do I know your data isn't just you avoiding the rollback? I want to be able to forward it.",
-     "scene": "data",
-     "speaker": "Meera Kulkarni:",
-     "step": 6,
-     "title": "Write the mail",
-     "toFail": "partial",
-     "toPass": "good",
-     "type": "evaluate",
-     "helper": "Write it your way - full mail, bullets, or the notes you'd give your AI assistant. Voice typing works too.",
-     "recap": {
-      "title": "In short: where you are",
-      "lines": [
-       "Wednesday, 9 am: the checkout redesign went live.",
-       "Thursday morning: payment failures are at 6.2%, up from 0.8%. Meera wants a rollback by 8 pm, and has the exec meeting at 6.",
-       "At 10:40 you chose: {did:n1}",
-       "On the dashboard you picked out: {picks:read}",
-       "The four numbers: 0.8% to 6.2%; 91% on one Kestrel timeout code; the rise started Monday evening; completion on the new page is 68.4% against 66.1%.",
-       "At 12:30 you chose: {did:n2}",
-       "Now Meera wants something she can forward."
-      ],
-      "did": {
-       "n1": [
-        "You agreed and raised the rollback ticket.",
-        "You told Meera it is not the redesign, before you had the data.",
-        "You asked for 90 minutes and said what you would bring back."
-       ],
-       "n2": [
-        "You replied-all on the leadership thread with the charts.",
-        "You booked a slot with Meera for tomorrow morning.",
-        "You sent Meera the four numbers directly, then updated the group."
-       ]
-      },
-      "short": {
-       "read": [
-        "Kestrel's timeouts started Monday evening, before go-live",
-        "Rolling back first is the safe way to investigate",
-        "91% of failures are one Kestrel timeout code",
-        "Failures are steepest at go-live, so it is the redesign",
-        "Orbis, a second supplier, is configured and idle",
-        "Rolling back will not fix the failures",
-        "The extra payment call is probably timing out",
-        "Completion on the new page is up: 68.4% against 66.1%"
-       ]
-      }
-     }
-    },
-    "n1": {
-     "choices": [
-      {
-       "chip": "Agreed",
-       "consequence": {
-        "lesson": "Agreeing felt like swift action. What it bought was a **decision made on the sponsor's wish instead of on evidence**, and the revert is now eating engineering time while nobody checks whether it will solve the failure problem. ",
-        "scene": "office",
-        "text": "**Consequences:** \n- You raise the ticket in four minutes. \n- Meera says, \"Thank you. This is why I like having you on this.\" \n- Dev books the revert for the 8:00 pm window and starts prepping. By lunch, half his team is on it. \n- You still have not looked at the other data points, and neither has anyone else on the call.",
-        "title": "Make the sponsor happy"
-       },
-       "k": "A",
-       "label": "Agree. Say 'on it' and raise the rollback ticket now",
-       "sub": "",
-       "tag": "Agreed, no query",
-       "to": "numbers"
-      },
-      {
-       "chip": "Asserted",
-       "consequence": {
-        "lesson": "You were right about the direction and still lost the room. **A view with no number behind it is a second opinion against a sponsor's**, and hers wins. Also notice what was missing: not confidence, but something she could cross-check.",
-        "scene": "storm",
-        "text": "**Consequences:** \n- Meera asks, \"How can you say so?\" \n- You **have a hunch** about the supplier and nothing on screen to show for it. \n- Dev points out again that the new page adds a call. \n- Meera says, \"I hear you, but I would rather be safe. Please raise a ticket for the rollback.\" \n- The ticket goes in for the 8:00 pm window, with a line in it that product disagreed without evidence.",
-        "title": "Based on what?"
-       },
-       "k": "B",
-       "label": "Say: 'It is not the redesign. I think it is something else.'",
-       "sub": "",
-       "tag": "Asserted, no data",
-       "to": "numbers"
-      },
-      {
-       "chip": "90 minutes",
-       "consequence": {
-        "good": true,
-        "lesson": "You did not argue with the sponsor, and you did not agree. You turned 'let's roll back' into a short deadline with a list, which makes waiting something she can say yes to without losing face. Also notice what you did not do: you did not say it is not the UI. You said what you would check.",
-        "scene": "team",
-        "text": "**Consequences:** \n- Meera is not thrilled. \"Ninety minutes. The exec meeting is at six.\" \n- You name the three things you will bring back. \n- Dev leaves the rollback ticket as a draft instead of submitting it. \n- Sana says she will stay on the line. \n- You open the payments dashboard.",
-        "title": "Pause to think"
-       },
-       "k": "C",
-       "label": "Ask for about 90 minutes, and say exactly what you will bring back: what is failing, when it started, and whether the new page is the cause",
-       "sub": "",
-       "tag": "Asked for 90 minutes",
-       "to": "numbers"
-      }
-     ],
-     "prompt": "**10:40 am, the call.** \n**Meera** (looks at you): \"We shipped the checkout redesign yesterday and it is broken today. Let's just roll back tonight. Can you raise the ticket?\" \n\n**What do you do?**",
-     "scene": "office",
-     "step": 2,
-     "type": "choice"
-    },
-    "n2": {
-     "choices": [
-      {
-       "chip": "Reply-all",
-       "consequence": {
-        "lesson": "The numbers were right and the order was wrong. A sponsor who hears surprising news in a group thread has to react to the room before she can think about the data. **Give the person who owns the decision a private minute with the facts first.**",
-        "scene": "office",
-        "text": "**Consequences:** \n- The charts land in forty inboxes at once. \n- Meera finds out the redesign may be innocent at the same moment her peers do. \n- By 1:15 pm the thread has eleven replies. Five ask about the issue again, and one asks whether the team is 'blaming a vendor'. \n- Meera writes \"Let's take this offline\", and you can tell she is now defending a decision in public. \n- You are left wondering whether to answer all eleven replies with the full details. \n- The rollback ticket still has nobody telling it to stop.",
-        "title": "Forty inboxes"
-       },
-       "k": "A",
-       "label": "Reply-all on the leadership thread, with the charts",
-       "sub": "",
-       "tag": "Reply-all",
-       "to": "mail"
-      },
-      {
-       "chip": "Tomorrow",
-       "consequence": {
-        "lesson": "When a decision has a clock on it, the evidence has to reach the person before the clock does. A calm walk-through tomorrow is a good idea for 10 am tomorrow. At 8 pm tonight, your silence will read as consent.",
-        "scene": "storm",
-        "text": "**Consequences:** \n- Meera's calendar accepts the slot without a word. \n- Nobody tells the rollback ticket anything. \n- At 2:50 pm she writes back, one line: the revert is still on for 8 pm, and if you want to stop it she needs something she can forward.",
-        "title": "Tomorrow, 10:00 am"
-       },
-       "k": "B",
-       "label": "Book a 30-minute slot with Meera tomorrow morning and walk her through it properly",
-       "sub": "",
-       "tag": "Slot tomorrow",
-       "to": "mail"
-      },
-      {
-       "chip": "Sponsor first",
-       "consequence": {
-        "good": true,
-        "lesson": "You gave the person who owns the decision a private minute with the facts, and only then widened the circle. She could change her mind without an audience, and the group will hear it from her side of the table. Also notice what you did not do: you did not wait for a meeting, and you did not let her find out in public.",
-        "scene": "team",
-        "text": "**Consequences:** \n- Meera reads your notes on her phone, on her way out of another meeting. \n- Her reply comes in two minutes: \"Okay. That changes my slide for the exec meeting. Please send me a write-up in a form I can forward to leadership.\"",
-        "title": "Decision backed by data"
-       },
-       "k": "C",
-       "label": "Send Meera the four numbers directly and tell her a rollback will not fix this - the supplier issue needs fixing. Then update the group.",
-       "sub": "",
-       "tag": "Sponsor first",
-       "to": "mail"
-      }
-     ],
-     "prompt": "**By 12:30 pm you have four numbers:** \n1. failures 0.8% to 6.2% \n2. 91% on one Kestrel timeout code\n3. the rise started on Monday evening\n4. completion on the new page is slightly higher than on the old page \n\nMeera's exec meeting is at 6 pm, and the rollback ticket is still on the table for the 8 pm window. \n\n**How do you get the numbers to Meera?**",
-     "scene": "office",
-     "step": 5,
-     "type": "choice"
-    },
-    "numbers": {
-     "blocks": [
-      {
-       "alt": "Bazaarly payment supplier performance dashboard: failures at 6.2%, 91% of failures are a Kestrel Pay timeout, the failure rate and Kestrel timeout rate from Monday 6 pm to Thursday 10 am with go-live marked on Wednesday 9 am, and the payment router with Kestrel Pay on 100% of traffic and Orbis on 0%",
-       "at": "top",
-       "caption": "",
-       "src": "https://gsj24983.github.io/puppeteer-sbl/images/rollback/Op_dashboard.png",
-       "type": "image"
-      }
-     ],
-     "eyebrow": "The dashboard",
-     "media": [],
-     "scene": "data",
-     "step": 3,
-     "text": "You also asked Dev to compare the old and new checkout pages over the same hours. **Completion on the new page is 68.4%, against 66.1% on the old page.**\n\nTake a minute with the picture before you move on. ",
-     "title": "The payments dashboard",
-     "to": "read",
-     "type": "narrative"
-    },
-    "read": {
-     "correct": [
-      0,
-      2,
-      4,
-      5,
-      7
-     ],
-     "missNote": "You are still missing: ",
-     "options": [
-      {
-       "label": "Kestrel's timeout rate started climbing on Monday evening, about a day and a half before the new checkout went live",
-       "why": "This is the timing fact. If the cause started before the release, the release cannot be the cause"
-      },
-      {
-       "label": "Rolling back first stops booking failures, so it is the safe way to investigate",
-       "why": "A rollback is only cheap if the problem is in the thing you roll back. Here it costs Dev's team two days and changes nothing on Kestrel's side"
-      },
-      {
-       "label": "91% of the failures carry one code: a timeout from one supplier, Kestrel Pay",
-       "why": "Failures concentrated on one supplier's code point at the supplier, not at the page"
-      },
-      {
-       "label": "The failure rate is steepest around go-live, so the redesign is the likeliest cause",
-       "why": "The failure line bends near go-live, but Kestrel's timeouts were already climbing for a day and a half. Steep is not the same as started"
-      },
-      {
-       "label": "A second supplier, Orbis, is configured and taking no traffic",
-       "why": "This is the way out that does not need a rollback"
-      },
-      {
-       "label": "Rolling back is not the solution for the payment failures",
-       "sub": "",
-       "why": "The data shows the redesign is not the root cause of the failures"
-      },
-      {
-       "label": "The new page adds an extra call to the payment service, so that call is probably timing out",
-       "why": "That was Dev's guess in the chat. The timeout code is Kestrel's, and it was rising before the new page existed"
-      },
-      {
-       "label": "People who reach the new page complete more often than on the old one (68.4% against 66.1%)",
-       "why": "If the new page were broken, completion on it would drop, not rise"
-      }
-     ],
-     "prompt": "**Before you go back to Meera:** \nWhat is the dashboard actually telling you? Pick every one that matters.",
-     "scene": "data",
-     "step": 4,
-     "successNote": "Right. The supplier's timeouts started before the release, nine in ten failures are that one supplier's code, the new page completes slightly better than the old one, and a second supplier is sitting idle. So a rollback fixes nothing. The other three are exactly what the call was already saying: the curve looks worst at go-live, the extra call is a plausible story, and a rollback feels safe. None of them survives the timing.",
-     "to": "n2",
-     "type": "multi"
-    }
-   },
-   "start": "intro",
-   "steps": [
-    "What it is about",
-    "Briefing",
-    "Your first move",
-    "The dashboard",
-    "What you are seeing",
-    "Getting it to her",
-    "Write the mail",
-    "Debrief"
-   ],
-   "tag": "Product analysis",
-   "thumb": "data",
-   "title": "Roll it back by tonight"
-  }
- ]
-};
+var DATA = {"deckTitle":"Holding a view under pressure","scenarios":[{"anchor":"Challenges assumptions, reframes and holds a point of view","behaviour":"goes to root cause","blurb":"The checkout redesign went live on Wednesday and payment failures jumped from 0.8% to 6.2%. The sponsor wants a rollback tonight. The dashboard says something else. One dashboard to read, two decisions and one mail, about 20 minutes.","endings":{"good":{"moral":"You know your case is strong when someone else can make it without you in the room.","revealed":[],"scene":"launch","step":7,"title":"She forwards it","verdict":"**Consequences:** \n- Meera forwards your mail to the exec thread at 1:40 pm, well before the six o'clock meeting. \n- Dev withdraws the rollback ticket and routes traffic to Orbis by 3:30 pm. \n- By 5 pm the failure rate is back near 1%, and your update says so. \n- Sana's note to Kestrel gets an answer the next morning: a timeout on their gateway. \n- Meera says nothing more about the redesign, which is how you know it is fine.\n\n**What made the difference:** \n- The cues were there before anyone asked for a rollback: Sana's 'noisy since Monday night', and the completion tile on the dashboard. \n- You did not agree and you did not argue. You asked for time, said what you would bring, and checked. \n- Meera heard it first, privately, and then the group heard it from her."},"partial":{"moral":"A rollback is only cheap if the problem is in the release you roll back.","revealed":[],"scene":"storm","step":7,"title":"The rollback happened but the problem did not disappear","verdict":"**Consequences:** \n- Meera could not forward what you wrote, so the revert shipped at 8:00 pm. \n- At 8:00 am the next morning, failures were still about 6%. \n- Dev's team had lost two days to the revert and the retest. \n- Kestrel's timeouts ran another 18 hours with nobody telling them. \n- The real problem - one supplier failing while a second sat idle - went unchecked for a week.\n\n**What slipped:** \n- Your mail was missing at least one of: a fact she could check that rules out the new page, the numbers, the fix, or who chases the supplier and when she hears next. \n- Evidence she can check beats confidence she has to trust."}},"hideArt":true,"highlight":false,"id":"new-roll-it-back","kicker":"Holding a view when the sponsor has decided","meta":"20 min - 1 read, 2 decisions, 1 written","nodes":{"brief":{"blocks":[{"alt":"Bazaarly marketplace performance dashboard: payment failures at 6.2% against 0.8% last week, the failure trend from Monday 6 pm to Thursday 10 am with go-live marked on Wednesday 9 am, and completion at 68.4%","at":"top","caption":"","src":"https://gsj24983.github.io/puppeteer-sbl/images/rollback/Exec_dashboard.png","type":"image"}],"eyebrow":"Briefing","media":[],"scene":"office","step":1,"text":"Meera sends a high-priority message in the team chat, with the dashboard above.\n\n- **Meera:** \"Why has payment failure been at **6.2%** since yesterday's go-live? I have the exec meeting at 6 pm and need an update. Is the redesign causing it?\"\n\n- **Dev:** \"Need to investigate. The new page does add one extra call to the payment service, so it could be that.\"\n\n- **Sana:** \"Let's analyse this on priority. The payment supplier channel has been noisy since Monday night, but it is always a bit noisy.\"\n\n- **Meera:** \"Pulling you all on a call now.\"","title":"Thursday, 10:30 am","to":"n1","type":"narrative"},"intro":{"blocks":[{"at":"bottom","people":[{"lines":"Sponsor who owns the order completion uplift","name":"Meera Kulkarni","role":"VP of Product"},{"lines":"Tech partner for the checkout redesign","name":"Dev Rao","role":"Engineering Lead"},{"lines":"Manages the relationship with the payment suppliers","name":"Sana Iyer","role":"Payments Ops"}],"title":"Stakeholders","type":"people"}],"eyebrow":"Before you start","media":[],"scene":"data","step":0,"text":"Bazaarly is an online marketplace built for everyday shopping across electronics, home goods, fashion, and groceries. The marketplace follows the standard Look-to-Book flow: Search - Details - Checkout.\n\nYou are the associate PM on Bazaarly's checkout redesign. It went live Wednesday at 9:00 am. \n\n**Note:** the company and the numbers are made up. The pattern is not.","title":"What is this scenario about?","to":"brief","type":"narrative"},"mail":{"coachLead":"She cannot forward your confidence, only your evidence. To make this mail forwardable, it needs ","criteria":[{"coach":"a fact she can check that rules out the new page - the supplier's timeouts began on Monday evening, about a day and a half before go-live, so she can verify it on the dashboard herself instead of taking the designer's word","hint":"ui ruled out with a checkable fact","keywords":["before the new checkout","before the new ui","before the new page","before go live","before it went live","before we shipped","before the redesign","before the release","before the launch","before wednesday","since monday","monday evening","monday night","day and a half","36 hours","39 hours","started rising before","began rising before","started climbing before","failures started before","predates","timing doesn t","timing does not","doesn t line up","does not line up","completion is up","completion on the new page","completion rose","68 4","66 1","see for yourself","open the dashboard","not asking you to trust me","pre go live","pre launch","pre release","prior to go live","mon eve","mon night","completion up"],"label":"Rules out the new page with a fact she can check"},{"coach":"the numbers she will repeat at six o'clock - 0.8% to 6.2%, and 91% on one supplier's timeout code - because without them the mail reads as your opinion against hers","hint":"numbers given","keywords":["91","6 2","0 8","from 0 8","to 6 2","68 4","66 1","kestrel","timeout code","one code","same timeout","single supplier","one supplier","one payment supplier","supplier s timeout","timeouts from","of the failures carry","of failures carry"],"label":"States what the data says, with numbers"},{"coach":"what happens instead of the revert - the second supplier is configured and takes no traffic, so routing to it is the move, and without it the rollback ticket is the only action on the table","hint":"fix named","keywords":["second supplier","second payment","second provider","second gateway","orbis","fail over","failover","route traffic","reroute","re route","rerouting","switch traffic","shift traffic","move traffic","send traffic","divert","configured but","not in use","not receiving traffic","no traffic","enable the second","turn on the second","backup supplier","secondary supplier","fallback supplier"],"label":"Names the fix or mitigation"},{"coach":"who is raising it with the supplier and when she hears next, because a rollback changes nothing on Kestrel's side and the timeouts carry on with no one telling them","hint":"supplier chased, next update promised","keywords":["raised with kestrel","raising it with kestrel","raising the incident","raised the incident","incident with kestrel","contacted kestrel","contacting kestrel","asked kestrel","chasing kestrel","chasing the supplier","written to the supplier","written to kestrel","writing to kestrel","account manager","supplier incident","opened a ticket with","escalat","next update","i ll update you","i will update you","update you at","update you by","update you before","i ll report back","will report back","follow up at","raise with kestrel","sana to raise","sana raising","sana chasing","sana to chase","chase kestrel","ticket with kestrel","tell kestrel","update at 5","update by 5","5 pm update","5pm update","report back by","back to you by"],"label":"Closes the loop with the supplier and promises the next update"}],"eyebrow":"Thursday, 1 pm","helper":"Write it your way - full mail, bullets, or the notes you'd give your AI assistant. Voice typing works too.","model":"Meera - short answer: the checkout is not what broke payments, and rolling back will not fix it. \n\nYou can check the dashboard. Kestrel Pay's timeout failures started rising on Monday evening, about a day and a half before the new checkout went live, and completion on the new page is 68.4% against 66.1% on the old one.\n\nFour numbers you can forward: failures went from 0.8% to 6.2%; 91% of them carry one Kestrel timeout code; the rise started before go-live; completion is up.\n\nProposal: \n- Dev routes traffic to Orbis this afternoon - it is our second supplier, configured but not in use - and we hold the rollback. \n- Sana is raising the incident with Kestrel now. \n- My next update to you is at 5 pm, before your meeting, with the failure rate after rerouting. \n\nI don't know yet why Kestrel is timing out; that part is theirs.","modelExplain":"This covers all four. It <b>rules out the new page</b> with a timing fact she can open and check, not by asserting. It <b>gives her the numbers</b> as four lines she can forward. It <b>names the mitigation</b> (route to Orbis) and <b>closes the loop</b>: who is chasing Kestrel and when she hears next. The last line admits what is still unknown. Edit it, or submit it as it is to see the grade.","pass":4,"passNote":"A fact she can check, the numbers, the fix, and who chases Kestrel. She can forward that without you in the room.","placeholder":"Meera - short answer: ...","question":"How do I know your data isn't just you avoiding the rollback? I want to be able to forward it.","rearview":[{"from":"numbers","show":"block:0"},{"from":"brief","label":"Meera's dashboard - Thursday, 10:30 am","show":"block:0"},{"from":"read","show":"picks"},{"from":"n2","show":"choice"}],"recap":{"did":{"n1":["You agreed and raised the rollback ticket.","You told Meera it is not the redesign, before you had the data.","You asked for 90 minutes and said what you would bring back."],"n2":["You replied-all on the leadership thread with the charts.","You booked a slot with Meera for tomorrow morning.","You sent Meera the four numbers directly, then updated the group."]},"lines":["Wednesday, 9 am: the checkout redesign went live.","Thursday morning: payment failures are at 6.2%, up from 0.8%. Meera wants a rollback by 8 pm, and has the exec meeting at 6.","At 10:40 you chose: {did:n1}","On the dashboard you picked out: {picks:read}","The four numbers: 0.8% to 6.2%; 91% on one Kestrel timeout code; the rise started Monday evening; completion on the new page is 68.4% against 66.1%.","At 12:30 you chose: {did:n2}","Now Meera wants something she can forward."],"short":{"read":["Kestrel's timeouts started Monday evening, before go-live","Rolling back first is the safe way to investigate","91% of failures are one Kestrel timeout code","Failures are steepest at go-live, so it is the redesign","Orbis, a second supplier, is configured and idle","Rolling back will not fix the failures","The extra payment call is probably timing out","Completion on the new page is up: 68.4% against 66.1%"]},"title":"In short: where you are"},"scene":"data","speaker":"Meera Kulkarni:","step":6,"title":"Write the mail","toFail":"partial","toPass":"good","type":"evaluate"},"n1":{"choices":[{"chip":"Agreed","consequence":{"lesson":"Agreeing felt like swift action. What it bought was a **decision made on the sponsor's wish instead of on evidence**, and the revert is now eating engineering time while nobody checks whether it will solve the failure problem. ","scene":"office","text":"**Consequences:** \n- You raise the ticket in four minutes. \n- Meera says, \"Thank you. This is why I like having you on this.\" \n- Dev books the revert for the 8:00 pm window and starts prepping. By lunch, half his team is on it. \n- You still have not looked at the other data points, and neither has anyone else on the call.","title":"Make the sponsor happy"},"k":"A","label":"Agree. Say 'on it' and raise the rollback ticket now","sub":"","tag":"Agreed, no query","to":"numbers"},{"chip":"Asserted","consequence":{"lesson":"You were right about the direction and still lost the room. **A view with no number behind it is a second opinion against a sponsor's**, and hers wins. Also notice what was missing: not confidence, but something she could cross-check.","scene":"storm","text":"**Consequences:** \n- Meera asks, \"How can you say so?\" \n- You **have a hunch** about the supplier and nothing on screen to show for it. \n- Dev points out again that the new page adds a call. \n- Meera says, \"I hear you, but I would rather be safe. Please raise a ticket for the rollback.\" \n- The ticket goes in for the 8:00 pm window, with a line in it that product disagreed without evidence.","title":"Based on what?"},"k":"B","label":"Say: 'It is not the redesign. I think it is something else.'","sub":"","tag":"Asserted, no data","to":"numbers"},{"chip":"90 minutes","consequence":{"good":true,"lesson":"You did not argue with the sponsor, and you did not agree. You turned 'let's roll back' into a short deadline with a list, which makes waiting something she can say yes to without losing face. Also notice what you did not do: you did not say it is not the UI. You said what you would check.","scene":"team","text":"**Consequences:** \n- Meera is not thrilled. \"Ninety minutes. The exec meeting is at six.\" \n- You name the three things you will bring back. \n- Dev leaves the rollback ticket as a draft instead of submitting it. \n- Sana says she will stay on the line. \n- You open the payments dashboard.","title":"Pause to think"},"k":"C","label":"Ask for about 90 minutes, and say exactly what you will bring back: what is failing, when it started, and whether the new page is the cause","sub":"","tag":"Asked for 90 minutes","to":"numbers"}],"prompt":"**10:40 am, the call.** \n**Meera** (looks at you): \"We shipped the checkout redesign yesterday and it is broken today. Let's just roll back tonight. Can you raise the ticket?\" \n\n**What do you do?**","rearview":[{"from":"brief","label":"Meera's dashboard - Thursday, 10:30 am","show":"block:0"}],"scene":"office","step":2,"type":"choice"},"n2":{"choices":[{"chip":"Reply-all","consequence":{"lesson":"The numbers were right and the order was wrong. A sponsor who hears surprising news in a group thread has to react to the room before she can think about the data. **Give the person who owns the decision a private minute with the facts first.**","scene":"office","text":"**Consequences:** \n- The charts land in forty inboxes at once. \n- Meera finds out the redesign may be innocent at the same moment her peers do. \n- By 1:15 pm the thread has eleven replies. Five ask about the issue again, and one asks whether the team is 'blaming a vendor'. \n- Meera writes \"Let's take this offline\", and you can tell she is now defending a decision in public. \n- You are left wondering whether to answer all eleven replies with the full details. \n- The rollback ticket still has nobody telling it to stop.","title":"Forty inboxes"},"k":"A","label":"Reply-all on the leadership thread, with the charts","sub":"","tag":"Reply-all","to":"mail"},{"chip":"Tomorrow","consequence":{"lesson":"When a decision has a clock on it, the evidence has to reach the person before the clock does. A calm walk-through tomorrow is a good idea for 10 am tomorrow. At 8 pm tonight, your silence will read as consent.","scene":"storm","text":"**Consequences:** \n- Meera's calendar accepts the slot without a word. \n- Nobody tells the rollback ticket anything. \n- At 2:50 pm she writes back, one line: the revert is still on for 8 pm, and if you want to stop it she needs something she can forward.","title":"Tomorrow, 10:00 am"},"k":"B","label":"Book a 30-minute slot with Meera tomorrow morning and walk her through it properly","sub":"","tag":"Slot tomorrow","to":"mail"},{"chip":"Sponsor first","consequence":{"good":true,"lesson":"You gave the person who owns the decision a private minute with the facts, and only then widened the circle. She could change her mind without an audience, and the group will hear it from her side of the table. Also notice what you did not do: you did not wait for a meeting, and you did not let her find out in public.","scene":"team","text":"**Consequences:** \n- Meera reads your notes on her phone, on her way out of another meeting. \n- Her reply comes in two minutes: \"Okay. That changes my slide for the exec meeting. Please send me a write-up in a form I can forward to leadership.\"","title":"Decision backed by data"},"k":"C","label":"Send Meera the four numbers directly and tell her a rollback will not fix this - the supplier issue needs fixing. Then update the group.","sub":"","tag":"Sponsor first","to":"mail"}],"prompt":"**By 12:30 pm you have four numbers:** \n1. failures 0.8% to 6.2% \n2. 91% on one Kestrel timeout code\n3. the rise started on Monday evening\n4. completion on the new page is slightly higher than on the old page \n\nMeera's exec meeting is at 6 pm, and the rollback ticket is still on the table for the 8 pm window. \n\n**How do you get the numbers to Meera?**","rearview":[{"from":"numbers","show":"block:0"},{"from":"read","show":"picks"}],"scene":"office","step":5,"type":"choice"},"numbers":{"blocks":[{"alt":"Bazaarly payment supplier performance dashboard: failures at 6.2%, 91% of failures are a Kestrel Pay timeout, the failure rate and Kestrel timeout rate from Monday 6 pm to Thursday 10 am with go-live marked on Wednesday 9 am, and the payment router with Kestrel Pay on 100% of traffic and Orbis on 0%","at":"top","caption":"","src":"https://gsj24983.github.io/puppeteer-sbl/images/rollback/Op_dashboard.png","type":"image"}],"eyebrow":"The dashboard","media":[],"scene":"data","step":3,"text":"You also asked Dev to compare the old and new checkout pages over the same hours. **Completion on the new page is 68.4%, against 66.1% on the old page.**\n\nTake a minute with the picture before you move on. ","title":"The payments dashboard","to":"read","type":"narrative"},"read":{"correct":[0,2,4,5,7],"missNote":"You are still missing: ","options":[{"label":"Kestrel's timeout rate started climbing on Monday evening, about a day and a half before the new checkout went live","why":"This is the timing fact. If the cause started before the release, the release cannot be the cause"},{"label":"Rolling back first stops booking failures, so it is the safe way to investigate","why":"A rollback is only cheap if the problem is in the thing you roll back. Here it costs Dev's team two days and changes nothing on Kestrel's side"},{"label":"91% of the failures carry one code: a timeout from one supplier, Kestrel Pay","why":"Failures concentrated on one supplier's code point at the supplier, not at the page"},{"label":"The failure rate is steepest around go-live, so the redesign is the likeliest cause","why":"The failure line bends near go-live, but Kestrel's timeouts were already climbing for a day and a half. Steep is not the same as started"},{"label":"A second supplier, Orbis, is configured and taking no traffic","why":"This is the way out that does not need a rollback"},{"label":"Rolling back is not the solution for the payment failures","sub":"","why":"The data shows the redesign is not the root cause of the failures"},{"label":"The new page adds an extra call to the payment service, so that call is probably timing out","why":"That was Dev's guess in the chat. The timeout code is Kestrel's, and it was rising before the new page existed"},{"label":"People who reach the new page complete more often than on the old one (68.4% against 66.1%)","why":"If the new page were broken, completion on it would drop, not rise"}],"prompt":"**Before you go back to Meera:** \nWhat is the dashboard actually telling you? Pick every one that matters.","rearview":[{"from":"numbers","show":"block:0"},{"from":"numbers","show":"text"}],"scene":"data","step":4,"successNote":"Right. The supplier's timeouts started before the release, nine in ten failures are that one supplier's code, the new page completes slightly better than the old one, and a second supplier is sitting idle. So a rollback fixes nothing. The other three are exactly what the call was already saying: the curve looks worst at go-live, the extra call is a plausible story, and a rollback feels safe. None of them survives the timing.","to":"n2","type":"multi"}},"start":"intro","steps":["What it is about","Briefing","Your first move","The dashboard","What you are seeing","Getting it to her","Write the mail","Debrief"],"tag":"Product analysis","thumb":"data","title":"Roll it back by tonight"}]};
 var VIEW = /*__VIEW__*/'trainee'/*__VIEWEND__*/;  /* 'trainer' shows trap/expert tags, reveals and trainer notes */
 var DEFAULT_EMAIL = 'swanubhava.by.gsj@gmail.com';  /* v0.4: where 'Send by email' goes when the deck sets no sendTo.email */
 
@@ -937,7 +495,8 @@ function pillarOf(s){return s.pillar||PILLAR_OF[String(anchorOf(s)).trim().toLow
 /* ---------------------------- run ---------------------------- */
 function start(id){
   var s=byId(id);if(!s)return;
-  S={sc:id,node:null,chips:{},log:[],disabled:{},ending:null,story:[],tries:{},hist:[],here:null,inCq:null,seed:Math.floor(Math.random()*1e6)};
+  S={sc:id,node:null,chips:{},log:[],disabled:{},ending:null,story:[],tries:{},hist:[],here:null,inCq:null,seed:Math.floor(Math.random()*1e6),seen:{},rv:{},sent:0};
+  guardOn();
   document.getElementById('railTitle').textContent=s.title;
   document.getElementById('railKicker').textContent=
     anchorOf(s)?(anchorOf(s)+(s.kicker?' - '+s.kicker:'')):(s.kicker||'');
@@ -975,6 +534,7 @@ function jumpStep(i){if(!isTrainer())return;var id=firstOfStep(i);if(!id)return;
 function goTo(nodeId){
   var s=byId(S.sc),n=(s.nodes||{})[nodeId];
   if(!S.navigating&&S.here!==nodeId)remember2();
+  S.seen=S.seen||{};S.seen[nodeId]=1;
   if(S.here!==nodeId||S.navigating){S.hereLog=S.log.length;S.hereChips=JSON.parse(JSON.stringify(S.chips||{}));}S.here=nodeId;S.inCq=null;
   if(!n){ var e=(s.endings||{})[nodeId]; if(e){return showEnding(nodeId,e);} 
     stageEl.innerHTML='<p class="stext">Missing node: '+esc(nodeId)+'</p>';return;}
@@ -995,6 +555,7 @@ function affBar(n,rubricCount){
   var b='';
   if(contextBits(n).length)b+='<button data-aff="i" title="Background so far">Briefing</button>';
   if(rubricCount)b+='<button data-aff="e" id="eBtn" title="Evaluation rubric">Rubric</button>';
+  b+=rvBtn(n);
   return b?'<div class="aff">'+b+'</div>':'';
 }
 function contextBits(n){
@@ -1009,8 +570,10 @@ function ctxHTML(n){
 }
 function wireAff(n){
   var bar=stageEl.querySelector('.aff');if(!bar)return;
+  rvTip(n,bar);
   Array.prototype.forEach.call(bar.querySelectorAll('button'),function(b){
     b.addEventListener('click',function(){
+      if(b.getAttribute('data-aff')==='r'){openRearview(n,b);return;}
       var t=b.getAttribute('data-aff')==='i'?document.getElementById('ctxPanel'):document.getElementById('rub');
       if(!t)return;
       var hid=b.getAttribute('data-aff')==='i'?t.classList.toggle('hidden'):t.classList.toggle('folded');
@@ -1091,7 +654,8 @@ function remember(label,text){
 function renderNarrative(n){
   remember(n.title||n.eyebrow||'Earlier',withBlocks(n,n.text));
   stageOut(n,blocksHTML(n,'top')+(n.text?'<div class="stext narr">'+fmt(n.text)+'</div>':'')+blocksHTML(n,'bottom')+revHTML(n.revealed)+mediaHTML(n.media)+
-    '<button class="cont" id="go">Continue &rarr;</button>');
+    '<button class="cont" id="go">Continue &rarr;</button>',null,rvBtn(n)?'<div class="aff">'+rvBtn(n)+'</div>':'');
+  wireAff(n);
   document.getElementById('go').addEventListener('click',function(){goTo(n.to);});
 }
 
@@ -1130,7 +694,8 @@ function choose(n,nodeId,i){
   stageOut({scene:cq.scene||n.scene,sceneImg:cq.sceneImg||(cq.scene?'':n.sceneImg),title:cq.title,eyebrow:cq.eyebrow,trainerNote:cqNote(c)},
     blocksHTML(cq,'top')+'<div class="stext">'+fmt(cq.text)+'</div>'+blocksHTML(cq,'bottom')+
     (cq.lesson?'<div class="lesson'+(cq.good?' good':'')+'"><b>'+(cq.good?'Why this worked':'What this cost you')+'</b>'+fmt(cq.lesson)+'</div>':'')+revHTML(cq.revealed)+
-    '<button class="cont" id="go">Continue &rarr;</button>');
+    '<button class="cont" id="go">Continue &rarr;</button>',null,rvBtn(cq)?'<div class="aff">'+rvBtn(cq)+'</div>':'');
+  wireAff(cq);
   document.getElementById('go').addEventListener('click',function(){goTo(c.to||n.to);});
 }
 
@@ -1364,6 +929,7 @@ function sessionSummary(endKey,e){
       (l.missed&&l.missed.length?', short on '+list(l.missed):' - full marks'));
   });
   if(retries)L.push('Corrected course after '+retries+' wrong turn'+(retries>1?'s':''));
+  var rvN=0;Object.keys(S.rv||{}).forEach(function(k){rvN+=S.rv[k];});if(rvN)L.push('Opened Rearview '+rvN+' time'+(rvN>1?'s':''));
   L.push('Ending: '+((e&&e.title)||endKey));
   var picks=S.log.map(function(l){return l.pick+(l.score?'('+l.score+')':'');}).join('>');
   L.push('PUP|'+s.id+'|'+(anchorOf(s)||'-')+'|'+picks+'|'+endKey);
@@ -1385,7 +951,7 @@ function sessionSummary(endKey,e){
 /* ---------------------------- v0.3: send to trainer ---------------------------- */
 function b64(s){try{return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}catch(x){return '';}}
 function resultObj(endKey,name){var s=byId(S.sc);
-  return {v:2,s:s.id,t:s.title,n:name||'',at:new Date().toISOString(),end:endKey,r:S.seed,
+  return {v:2,s:s.id,t:s.title,n:name||'',at:new Date().toISOString(),end:endKey,r:S.seed,rv:(S.rv&&Object.keys(S.rv).length)?S.rv:undefined,
     log:S.log.map(function(l){
       if(l.kind==='choice')return {k:'c',n:l.node,i:l.i,g:l.gated?1:0};
       if(l.kind==='multi')return {k:'m',n:l.node,sel:l.sel||[]};
@@ -1452,6 +1018,7 @@ function wireSend(endKey,e){var inp=document.getElementById('lname');if(!inp)ret
     var cg=document.getElementById('cardGo');if(cg)cg.href=cardUrl(nm);}
   inp.addEventListener('input',upd);upd();
   /* every send also copies the result, so a mail page that drops a long body is one paste away */
+  ['sendGmail','sendOutlook','sendMail','sendCopy','saveRep'].forEach(function(id){var x=document.getElementById(id);if(x)x.addEventListener('click',function(){S.sent=1;});});
   ['sendGmail','sendOutlook','sendMail'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){
     copyText(sendText(endKey,e,inp.value.trim()),function(){var c=document.getElementById('sendCopy');if(c)c.textContent='Copied too';});});});
   document.getElementById('sendCopy').addEventListener('click',function(){var b=this;
@@ -1549,6 +1116,92 @@ function reportHTML(endKey,e,name){var s=byId(S.sc),sec=[];
     '<h2>Your path</h2>'+pathHTML(endKey,e)+'<h2>Step by step</h2>'+sec.join('')+
     '<h2>How it ended</h2><div class="e"><b>'+esc((e&&e.title)||endKey)+'</b>'+(e&&e.moral?'<p><i>'+esc(e.moral)+'</i></p>':'')+
     '<div class="tx">'+fmt((e&&e.verdict)||'')+'</div>'+(rev?'<ul>'+rev+'</ul>':'')+'</div></body></html>';}
+
+/* =====================================================================
+   v0.7 REARVIEW - look back without going back.
+   Any screen, decision, notice, written card or ending can carry
+     "rearview":[{"from":"<node id>","show":"<what>","label":"optional heading"}]
+   show: text | image | post | people | block:<index or block id> | choice | picks
+   Only screens the learner has already passed in this run are shown (trainer view shows all, marked).
+   ===================================================================== */
+var RV_TIP_KEY='pup-rv-tip';
+function rvHas(n){return !!(n&&n.rearview&&n.rearview.length);}
+function deckHasRv(){var any=false;scenarios().forEach(function(s){[s.nodes||{},s.endings||{}].forEach(function(o){Object.keys(o).forEach(function(k){if(rvHas(o[k]))any=true;});});});return any;}
+function rvBtn(n){return rvItems(n).length?'<button data-aff="r" class="rvb" title="Look back at what you have already seen">Rearview</button>':'';}
+function rvNodeOf(id){var s=byId(S.sc)||{};return (s.nodes||{})[id]||(s.endings||{})[id]||null;}
+function rvStepLabel(n){var s=byId(S.sc)||{};return n&&typeof n.step==='number'&&s.steps?(s.steps[n.step]||''):'';}
+function rvLabelOf(id,show){var n=rvNodeOf(id)||{};
+  if(show==='choice')return 'Your choice'+(rvStepLabel(n)?' - '+rvStepLabel(n):'');
+  if(show==='picks')return 'What you picked'+(rvStepLabel(n)?' - '+rvStepLabel(n):'');
+  return n.title||n.eyebrow||rvStepLabel(n)||'Earlier';}
+function rvBlocksOf(n,show){var bl=(n&&n.blocks)||[];
+  if(show==='image'||show==='post'||show==='people')return bl.filter(function(b){return b.type===show;});
+  var m=/^block:(.+)$/.exec(show||'');if(!m)return [];
+  var k=m[1],byI=/^\d+$/.test(k)?bl[+k]:null,byId2=bl.filter(function(b){return b.id===k;})[0];return [byId2||byI].filter(Boolean);}
+function rvContent(it){var n=rvNodeOf(it.from);if(!n)return '';var sh=it.show||'text';
+  if(sh==='text'){var t=n.text||n.prompt||n.question||n.verdict||'';return t?'<div class="stext">'+fmt(t)+'</div>':'';}
+  if(sh==='choice'){var l=lastLog(it.from,'choice');if(!l||!n.choices||!n.choices[l.i])return '';var c=n.choices[l.i],cq=c.consequence||{};
+    return '<div class="you"><small>You chose</small>'+esc(c.label)+'</div>'+
+      (cq.text?'<div class="stext">'+(cq.title?'<strong>'+esc(cq.title)+'</strong>\n':'')+fmt(cq.text)+'</div>':'')+(cq.blocks||[]).map(blockHTML).join('');}
+  if(sh==='picks'){var lm=lastLog(it.from,'multi');if(!lm)return '';var sel=lm.sel||[];
+    return '<div class="you"><small>You picked</small>'+(sel.length?'<ul class="fl">'+sel.map(function(i){return '<li>'+esc((n.options[i]||{}).label||'')+'</li>';}).join('')+'</ul>':'Nothing')+'</div>';}
+  return rvBlocksOf(n,sh).map(blockHTML).join('');}
+/* what this screen's Rearview holds right now, grouped by where it came from */
+function rvItems(n){if(!rvHas(n))return [];var out=[],seen=S.seen||{},tr=isTrainer();
+  n.rearview.forEach(function(it){if(!it||!it.from)return;var ok=!!seen[it.from]||!!S.seenAll;if(!ok&&!tr)return;
+    var h=rvContent(it);if(!h&&(tr||S.seenAll)&&(!seen[it.from]||S.seenAll))h='<p class="rvnote">Fills from the learner\'s own run: in this preview the earlier screens were skipped.</p>';if(!h)return;
+    var lab=it.label||rvLabelOf(it.from,it.show),last=out[out.length-1];
+    if(last&&last.from===it.from&&last.label===lab)last.html+=h;else out.push({from:it.from,label:lab,html:h,unseen:!ok});});
+  return out;}
+function rvClose(ov,back){if(ov&&ov.parentNode)ov.parentNode.removeChild(ov);document.removeEventListener('keydown',ov._k);if(back&&back.focus)back.focus();}
+function openRearview(n,btn){var items=rvItems(n);if(!items.length)return;
+  S.rv=S.rv||{};S.rv[S.here||S.node||'end']=(S.rv[S.here||S.node||'end']||0)+1;
+  try{localStorage.setItem(RV_TIP_KEY,'1');}catch(x){}
+  var tip=stageEl.querySelector('.rvtip');if(tip)tip.parentNode.removeChild(tip);if(btn)btn.classList.remove('pulse');
+  var hasImg=items.some(function(x){return /figure class="blk img"/.test(x.html)&&/<img /.test(x.html);});
+  var ov=el('<div class="rvov" role="dialog" aria-modal="true" aria-labelledby="rvT"><div class="rvsh"><div class="rvhd"><div><h3 id="rvT">Rearview</h3>'+
+    '<p>What you have already seen, picked out for this moment.'+(hasImg?' Tap a picture to see it full size.':'')+' Close it to carry on from here.</p></div>'+
+    '<button class="rvx" type="button">Close</button></div><div class="rvbd">'+
+    items.map(function(x){return '<section class="rvg"><div class="rvl">'+esc(x.label)+(x.unseen?'<i>not seen yet in this run - trainer view</i>':'')+'</div>'+x.html+'</section>';}).join('')+
+    '</div></div></div>');
+  document.body.appendChild(ov);
+  var x=ov.querySelector('.rvx');x.focus();x.addEventListener('click',function(){rvClose(ov,btn);});
+  ov.addEventListener('click',function(e){if(e.target===ov)rvClose(ov,btn);
+    var im=e.target.closest&&e.target.closest('.rvg figure.blk.img img');if(im)rvZoom(im);});
+  ov._k=function(e){if(e.key==='Escape'&&!document.querySelector('.rvzoom'))rvClose(ov,btn);};document.addEventListener('keydown',ov._k);}
+function rvZoom(im){var z=el('<div class="rvzoom" role="dialog" aria-label="Picture, full size"><img alt=""><span>Tap to close</span></div>');
+  z.querySelector('img').src=im.src;z.querySelector('img').alt=im.alt||'';document.body.appendChild(z);
+  var k=function(e){if(e.key==='Escape')shut();};var shut=function(){if(z.parentNode)z.parentNode.removeChild(z);document.removeEventListener('keydown',k);};
+  z.addEventListener('click',shut);document.addEventListener('keydown',k);}
+/* the highlighter: the first Rearview a learner meets pulses and explains itself, until they use it once */
+function rvTip(n,bar){var b=bar.querySelector('.rvb');if(!b)return;var done=0;try{done=localStorage.getItem(RV_TIP_KEY)==='1';}catch(x){}
+  if(done||S.rvTipOff)return;b.classList.add('pulse');
+  var t=el('<div class="rvtip" role="note"><b>New: Rearview</b>Need to look at something again - a picture, the people, what you chose? Tap <strong>Rearview</strong>. It opens on top of this screen, so you lose nothing.'+
+    '<div class="row"><button class="y" type="button">Show me</button><button class="n" type="button">Got it</button></div></div>');
+  var ph=bar.closest('.phead');(ph||bar).insertAdjacentElement('afterend',t);
+  t.querySelector('.y').addEventListener('click',function(){openRearview(n,b);});
+  t.querySelector('.n').addEventListener('click',function(){S.rvTipOff=1;b.classList.remove('pulse');if(t.parentNode)t.parentNode.removeChild(t);});}
+
+/* ---------------------------- v0.7: browser Back ----------------------------
+   The engine has no Back button on purpose. A browser Back (or a swipe back) would drop the learner's run,
+   so the first one is caught and explained. Only in the learner's own tab, never inside a preview frame. */
+var GUARD={on:false,leaving:false};
+function topWin(){try{return window.top===window;}catch(x){return false;}}
+function inRun(){return !!(S&&S.sc&&playerEl&&!playerEl.classList.contains('hidden')&&(S.log.length||S.here));}
+function guardOn(){if(GUARD.on||!topWin())return;try{history.pushState({pup:1},'',location.href);GUARD.on=true;}catch(x){}}
+window.addEventListener('popstate',function(){if(!GUARD.on||GUARD.leaving)return;
+  if(!inRun()){GUARD.leaving=true;history.back();return;}
+  try{history.pushState({pup:1},'',location.href);}catch(x){}showLeave();});
+window.addEventListener('beforeunload',function(e){if(GUARD.leaving||!topWin()||!inRun()||(S.ending&&S.sent))return;e.preventDefault();e.returnValue='';return '';});
+function showLeave(){if(document.querySelector('.lvov'))return;var rv=deckHasRv();
+  var ov=el('<div class="rvov lvov" role="alertdialog" aria-modal="true" aria-labelledby="lvT"><div class="rvsh lvbox"><div class="rvhd"><div><h3 id="lvT">Your progress will be lost</h3></div></div><div class="rvbd">'+
+    'If you go back, everything you have done in this scenario is lost and you start again from the first screen.<br><br>'+
+    'To look at what has happened so far, stay here and use '+(rv?'<strong>Rearview</strong> or ':'')+'<strong>Briefing</strong> at the top of the screen.'+
+    '<div class="row"><button class="stay" type="button">Stay and carry on</button><button class="go" type="button">Leave anyway</button></div></div></div></div>');
+  document.body.appendChild(ov);var st=ov.querySelector('.stay');st.focus();
+  var k=function(e){if(e.key==='Escape')stay();};var stay=function(){if(ov.parentNode)ov.parentNode.removeChild(ov);document.removeEventListener('keydown',k);};
+  st.addEventListener('click',stay);document.addEventListener('keydown',k);
+  ov.querySelector('.go').addEventListener('click',function(){GUARD.leaving=true;stay();history.go(-2);});}
 if(VIEW==='trainer')document.getElementById('deckTitle').insertAdjacentHTML('afterend','<span class="tview">Trainer view</span>');
 
 renderHub();
