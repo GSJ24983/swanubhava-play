@@ -131,69 +131,56 @@ footer a{color:var(--ink);font-weight:600;text-decoration:none}
 /* ==== PERSONA CORE - generated from studio/src/persona_core.js in puppeteer-authoring; edit it there, then run studio/sync_persona.py ==== */
 var PERSONA=(function(){
 /* ---------------- the persona bank ----------------
-   Eight anchors, one colour each; band names per pillar. Mottos complete 'I'm a ... when ...'. */
-const PILLARS={
-  ind:{name:'Individual posture',bands:['Ripple','Stream','River','Ocean']},
-  bnd:{name:'Boundary defining posture',bands:['Spark','Glow','Flame','Blaze']},
-  col:{name:'Collaboration posture',bands:['Seed','Sprout','Sapling','Oak']}
-};
+   Eight anchors, one colour each; four personas each (bank v2, 1 Dec 2026). Mottos complete 'I'm a ... when ...'.
+   Bands are the same plain scale for every pillar (WORDS); each pillar's bands field points at it. */
 const SIGNS=['early signs','signs','clear signs','strong signs'];
 const WORDS=['Early signs','Emerging','Showing clearly','Showing strongly'];
+const PILLARS={
+  ind:{name:'Individual posture',bands:WORDS},
+  bnd:{name:'Boundary defining posture',bands:WORDS},
+  col:{name:'Collaboration posture',bands:WORDS}
+};
 const ANCHORS={
  1:{p:'ind',c:'#F2C14E',deep:'#2A2210',name:'Acts with integrity under pressure',
    means:'Someone who holds their principles even when circumstances make it difficult.',
    of:'holding to the truth when the pressure was on',emb:'compass',
-   ps:[['The Steady Compass',"the pressure says 'just this once'"],['The Moral Anchor','the deadline wants me to bend the facts'],
-       ['The Unbending Reed','the room leans on me to say yes'],['The Quiet Oath','no one would ever find out'],
-       ['The Principle Keeper','the shortcut looks harmless'],['The Keel','the boss wants the status to be green'],
-       ['The Clean Ledger','the numbers would look better rounded up']]},
+   ps:[['The Fact Checker','the deadline wants me to bend the facts'],['The Honest Voice','the boss wants the status to be green'],
+       ['The Straight Talker','the room leans on me to say yes'],['The Steady Anchor',"the pressure says 'just this once'"]]},
  2:{p:'ind',c:'#F5913E',deep:'#2B1A0E',name:"Embodies a learner's mindset",
    means:'Someone who stays curious, embraces learning and remains open to being wrong.',
    of:'staying open to being wrong and learning fast',emb:'lantern',
-   ps:[['The Open Notebook',"I'm the one who got it wrong"],['The Curious Cartographer','the map stops matching the ground'],
-       ['The Eternal Apprentice',"the junior knows something I don't"],['The Question Seeker',"I'm sure I already have the answer"],
-       ['The Growth Gardener','the feedback stings'],['The Lantern','nobody has walked this way before'],
-       ["The Beginner's Eye","'we've always done it this way' comes up"]]},
+   ps:[['The Keen Learner',"the junior knows something I don't"],['The Course Corrector','the plan stops matching reality'],
+       ['The Answer Seeker',"I'm sure I already have the answer"],['The Explorer','nobody has walked this way before']]},
  3:{p:'bnd',c:'#FF6B4A',deep:'#2D1410',name:'Strives for clarity and outcomes',
    means:'Someone who cuts through complexity, creates direction and makes things understandable.',
    of:'turning a vague ask into something people can act on',emb:'lens',
-   ps:[['The Fog Cutter','the ask is vague and the date is not'],['The Clarity Architect','ten people mean ten different things'],
-       ['The North Star','the team is busy but not moving'],['The Signal Finder','the dashboard is all noise'],
-       ['The Plain Speaker','the spec could be read two ways'],['The Clear Lens','everyone nods too quickly'],
-       ['The Sharpener',"'improve the experience' is the whole brief"]]},
+   ps:[['The Goal Setter',"'improve the experience' is the whole brief"],['The Direction Setter','the team is busy but not moving'],
+       ['The Alignment Seeker','ten people mean ten different things'],['The Real Clarifier','the ask is vague and the date is not']]},
  4:{p:'col',c:'#16B5A4',deep:'#0C2623',name:'Builds trust and psychological safety',
    means:'Someone who creates an environment where people feel heard, respected and safe to contribute.',
    of:'making it safe for people to speak up',emb:'harbour',
-   ps:[['The Safe Harbour','someone brings bad news early'],['The Trust Weaver','two teams stop talking'],
-       ['The Open Door','the quietest person has a doubt'],['The Bridge Builder','sales and engineering are at odds'],
-       ['The Keeper of Space','the meeting needs room to disagree'],['The Campfire','the team needs to say what went wrong'],
-       ['The Shelter Builder','a mistake needs owning, not hiding']]},
+   ps:[['The Trust Builder','two teams stop talking'],['The No-Blame Leader','the team needs to say what went wrong'],
+       ['The Safe-to-Speak Person','the quietest person has a doubt'],['The Connecting Bridge','sales and engineering are at odds']]},
  5:{p:'col',c:'#3D8BFD',deep:'#0E1A30',name:'Stays present and grounded under ambiguity',
    means:'Someone who remains composed and helps others navigate uncertainty.',
    of:'staying steady when the answer was not clear yet',emb:'lighthouse',
-   ps:[['The Still Water','the escalation lands at 6pm'],['The Lighthouse','things get ambiguous'],
-       ['The Grounded Oak','the plan changes for the third time'],['The Calm Navigator','nobody knows the answer yet'],
-       ['The Steady Horizon','the room starts to panic'],['The Calm Eye','everyone wants a decision right now']]},
+   ps:[['The Cool Head','the escalation lands at 6pm'],['The Calm Voice','the room starts to panic'],
+       ['The Grounded Speaker','the plan changes for the third time'],['The Articulator','nobody knows the answer yet']]},
  6:{p:'col',c:'#5CC46B',deep:'#10241A',name:'Listens beyond the ask to uncover the need',
    means:"Someone who listens for what isn't being said and discovers the real problem behind the request.",
    of:'hearing the need behind the request',emb:'ear',
-   ps:[['The Second Ear','the ask sounds simple'],['The Story Beneath',"the request isn't the real problem"],
-       ['The Need Detective','the customer asks for a feature'],['The Quiet Observer',"what's not said matters most"],
-       ['The Signal Listener','the complaint hides the need'],['The Deep Listener','the stakeholder just wants it done'],
-       ['The Echo Finder','I need to say it back before I solve it']]},
+   ps:[['The Active Listener','the ask sounds simple'],['The Real-Problem Finder',"the request isn't the real problem"],
+       ['The Quiet Observer',"what's not said matters most"],['The Perceptive Ear','the complaint hides the need']]},
  7:{p:'bnd',c:'#E0457B',deep:'#2C0F1B',name:'Challenges assumptions, reframes and holds a point of view',
    means:'Someone who respectfully questions accepted thinking and brings a different perspective.',
    of:'questioning what everyone took for granted, and holding your view',emb:'mirror',
-   ps:[['The Reframer','the problem everyone is solving is the wrong one'],['The Loyal Dissenter','everyone agrees too quickly'],
-       ['The Mirror Turner','the assumption is our own'],['The Assumption Breaker',"'obviously' is doing all the work"],
-       ['The Constructive Contrarian','the room needs a second option'],['The Second Look','the decision was made in five minutes'],
-       ['The Question Smith',"nobody has asked 'what if we're wrong?'"]]},
+   ps:[['The Assumption Challenger',"'obviously' is doing all the work"],['The Problem Re-framer','the problem everyone is solving is the wrong one'],
+       ['The What-If Asker',"nobody has asked 'what if we're wrong?'"],['The Options Provider','the room needs a second option']]},
  8:{p:'bnd',c:'#9B7BFF',deep:'#1C1533',name:'Converts insight into owned outcomes',
    means:'Someone who turns ideas into action, takes accountability and ensures things get completed.',
    of:'turning insight into something owned and finished',emb:'loop',
-   ps:[['The Finisher','the last ten percent is the hard part'],['The Promise Keeper',"I said 'I'll take it from here'"],
-       ['The Loop Closer','ideas need to become outcomes'],['The Spark-to-Fire','an insight needs an owner'],
-       ['The Outcome Architect','the plan has to survive Monday'],['The Bridge to Done','the work falls between two teams']]}
+   ps:[['The Action Identifier','ideas need to become outcomes'],['The Ownership Definer','the work falls between two teams'],
+       ['The Outcome Owner','the last ten percent is the hard part'],['The Practical Planner','the plan has to survive Monday']]}
 };
 const TOTAL=Object.values(ANCHORS).reduce((n,a)=>n+a.ps.length,0);
 const STATS=['Noticing','Deciding','Saying it'];
@@ -203,7 +190,7 @@ function unb64(c){try{let b=c.replace(/-/g,'+').replace(/_/g,'/');while(b.length
 function valid(c){return c&&c.v===1&&ANCHORS[c.a]&&Array.isArray(c.b)&&c.o>=1&&c.o<=4;}
 function fromText(t){const m=String(t||'').match(/CARD1:([A-Za-z0-9_-]+)/)||String(t||'').match(/[#&]c=([A-Za-z0-9_-]+)/);return m?unb64(m[1]):null;}
 function personaOf(c){const A=ANCHORS[c.a],k=Math.abs(c.r|0)%A.ps.length;return {idx:k,name:A.ps[k][0],when:A.ps[k][1]};}
-function article(n){return /^[aeiou]/i.test(n)?'an':'a';}
+function article(n){return /^([aeiou]|hon|hour)/i.test(n)?'an':'a';}
 function motto(p){const bare=p.name.replace(/^The /,'');return "I'm "+article(bare)+' '+bare+' when '+p.when+'.';}
 
 /* ---------------- drawing the card (Option A: trading card) ---------------- */
@@ -245,8 +232,8 @@ function emblem(g,kind,cx,cy,c,deep){
   g.restore();}
 
 function flameP(g,x,y,w,h){g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x-w*0.62,y-h*0.28,x-w*0.32,y-h*0.62,x,y-h);g.bezierCurveTo(x+w*0.32,y-h*0.62,x+w*0.62,y-h*0.28,x,y);g.closePath();}
-/* band icon: Spark (a spark), Glow (an ember), Flame (one flame), Blaze (a fire). Other pillars get no icon yet */
-function bandIcon(g,pk,k,cx,base,col){if(pk!=='bnd')return;g.save();g.fillStyle=col;const one=(x,w,h,a)=>{g.globalAlpha=a;flameP(g,x,base,w,h);g.fill();g.globalAlpha=a*.9;g.fillStyle='#FFD27A';flameP(g,x,base-2,w*.45,h*.5);g.fill();g.fillStyle=col;};
+/* band icon, the same small scale for every pillar: a spark (Early signs), an ember (Emerging), one flame (Showing clearly), a fire (Showing strongly) */
+function bandIcon(g,pk,k,cx,base,col){g.save();g.fillStyle=col;const one=(x,w,h,a)=>{g.globalAlpha=a;flameP(g,x,base,w,h);g.fill();g.globalAlpha=a*.9;g.fillStyle='#FFD27A';flameP(g,x,base-2,w*.45,h*.5);g.fill();g.fillStyle=col;};
   if(k===1){g.globalAlpha=1;g.beginPath();const y=base-18,r=17;for(let i=0;i<8;i++){const a=i*Math.PI/4,rr2=i%2?r*.32:r;g.lineTo(cx+rr2*Math.cos(a),y+rr2*Math.sin(a));}g.closePath();g.fill();
     g.beginPath();g.arc(cx+15,y-10,2.6,0,7);g.arc(cx-14,y+8,2.2,0,7);g.fill();}
   if(k===2)one(cx,24,28,.75);
@@ -264,21 +251,24 @@ function draw(cv,c,showName,name){
   if(showName&&name){g.font='600 50px Fraunces,Georgia,serif';g.fillStyle='#F3F0FF';g.fillText(cutTo(g,name,CW),L,y+10);y+=58;}
   g.font='700 26px "Instrument Sans",sans-serif';g.fillStyle=col;g.fillText(P.name.toUpperCase(),L,y);
   /* band strip: all four bands in order, the one this run reached lit up, the rest dimmed - so the word explains itself */
-  const gap=14,bw=246,iw=(CW-bw-3*gap)/3,ah2=150,ih=122,rowTop=y+26,mid=rowTop+ah2/2;let bx=L;
+  const gap=14,bw=246,iw=(CW-bw-3*gap)/3,ah2=176,ih=146,rowTop=y+26,mid=rowTop+ah2/2;let bx=L;
   for(let k=1;k<=4;k++){const on=k===c.o,w=on?bw:iw,h=on?ah2:ih,ty=mid-h/2;
     g.save();
     if(on){g.shadowColor=col;g.shadowBlur=26;g.fillStyle='#120E26';rr(bx,ty,w,h,22);g.fill();g.shadowBlur=0;g.strokeStyle=col;g.lineWidth=5;rr(bx,ty,w,h,22);g.stroke();}
     else{g.globalAlpha=.55;g.fillStyle='#211B3D';rr(bx,ty,w,h,18);g.fill();g.strokeStyle='#5A4D86';g.lineWidth=2.5;rr(bx,ty,w,h,18);g.stroke();}
     g.textAlign='center';const cx=bx+w/2;
-    if(on){bandIcon(g,A.p,k,cx,ty+54,col);
-      g.font='700 44px Fraunces,Georgia,serif';g.fillStyle=col;g.fillText(P.bands[k-1],cx,ty+100);
-      g.font='600 20px "Instrument Sans",sans-serif';g.fillStyle='#CFC6F2';g.fillText('Your band - '+k+' of 4',cx,ty+132);}
-    else{bandIcon(g,A.p,k,cx,ty+50,'#B9AEE8');
-      g.font='700 30px Fraunces,Georgia,serif';g.fillStyle='#B9AEE8';g.fillText(P.bands[k-1],cx,ty+86);
-      g.font='600 18px "Instrument Sans",sans-serif';g.fillStyle='#A79EC9';g.fillText(k+' of 4',cx,ty+110);}
+    const wl=WORDS[k-1].split(' ');
+    if(on){bandIcon(g,A.p,k,cx,ty+56,col);
+      g.font='700 34px Fraunces,Georgia,serif';g.fillStyle=col;
+      if(wl.length>1){g.fillText(wl[0],cx,ty+96);g.fillText(wl[1],cx,ty+130);}else g.fillText(wl[0],cx,ty+112);
+      g.font='600 19px "Instrument Sans",sans-serif';g.fillStyle='#CFC6F2';g.fillText('Your band - '+k+' of 4',cx,ty+160);}
+    else{bandIcon(g,A.p,k,cx,ty+52,'#B9AEE8');
+      g.font='700 25px Fraunces,Georgia,serif';g.fillStyle='#B9AEE8';
+      if(wl.length>1){g.fillText(wl[0],cx,ty+86);g.fillText(wl[1],cx,ty+112);}else g.fillText(wl[0],cx,ty+99);
+      g.font='600 17px "Instrument Sans",sans-serif';g.fillStyle='#A79EC9';g.fillText(k+' of 4',cx,ty+134);}
     g.restore();bx+=w+gap;}
   g.textAlign='left';g.font='400 22px "Instrument Sans",sans-serif';g.fillStyle='#A79EC9';
-  g.fillText(cutTo(g,P.bands.join(', ')+' - how clearly this run showed it. One run, not a verdict.',CW),L,rowTop+ah2+40);
+  g.fillText(cutTo(g,'How clearly this run showed it. One run, not a verdict.',CW),L,rowTop+ah2+40);
   y=rowTop+ah2+40+70;
   /* persona name */
   g.fillStyle='#F3F0FF';g.font='700 66px Fraunces,Georgia,serif';
@@ -321,7 +311,7 @@ function draw(cv,c,showName,name){
   g.font='400 23px "Instrument Sans",sans-serif';g.fillStyle='#A79EC9';
   g.fillText(cutTo(g,'From: '+(c.t||c.s),CW*.58),L,fy);
   g.textAlign='right';g.fillText('Persona '+(p.idx+1)+' of '+A.ps.length+' · Swanubhava™',R,fy);g.textAlign='left';
-  cv.setAttribute('aria-label',(showName&&name?name+' - ':'')+p.name+', '+P.bands[c.o-1]+' band. '+A.name+'. '+motto(p));
+  cv.setAttribute('aria-label',(showName&&name?name+' - ':'')+p.name+', band: '+WORDS[c.o-1]+'. '+A.name+'. '+motto(p));
 }
 function cutTo(g,t,w){if(g.measureText(t).width<=w)return t;while(t.length>4&&g.measureText(t+'...').width>w)t=t.slice(0,-1);return t+'...';}
 
@@ -341,7 +331,7 @@ const KEY='swanubhava-cards';
 function coll(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(x){return [];}}
 function keep(c){try{const L=coll(),p=personaOf(c),id=c.a+'-'+p.idx;if(!L.some(x=>x.id===id)){L.push({id,a:c.a,i:p.idx,o:c.o,t:c.t,d:c.d});localStorage.setItem(KEY,JSON.stringify(L));}}catch(x){}}
 function shareText(){const A=ANCHORS[CUR.a],p=personaOf(CUR),P=PILLARS[A.p];
-  return motto(p)+'\n\nMy Swanubhava™ persona card from ‘'+(CUR.t||CUR.s)+'’: '+p.name+' - '+P.bands[CUR.o-1]+' band, '+A.name.toLowerCase()+'.\n\n'+
+  return motto(p)+'\n\nMy Swanubhava™ persona card from ‘'+(CUR.t||CUR.s)+'’: '+p.name+' - '+A.name.toLowerCase()+'. Band: '+WORDS[CUR.o-1].toLowerCase()+'.\n\n'+
     'Swanubhava is a set of short scenarios about the human side of product work - the decisions that go wrong in the room, under pressure. Try one and see which persona you get:\nhttps://gsj24983.github.io/swanubhava-play/\n\n#Swanubhava #ProductManagement';}
 function render(first){const c=CUR,A=ANCHORS[c.a],p=personaOf(c),P=PILLARS[A.p];
   document.documentElement.style.setProperty('--anchor',A.c);
@@ -349,13 +339,13 @@ function render(first){const c=CUR,A=ANCHORS[c.a],p=personaOf(c),P=PILLARS[A.p];
   if(first){const cv=$('card');cv.classList.remove('deal');void cv.offsetWidth;cv.classList.add('deal');}
   $('heroTitle').textContent=p.name;$('heroSub').textContent='From ‘'+(c.t||c.s)+'’. '+motto(p);
   $('meanTitle').textContent=A.name;$('meanText').textContent=A.means;
-  $('bandText').textContent=P.name+' bands run '+P.bands.join(', ')+'. Yours this time: '+P.bands[c.o-1]+' - '+WORDS[c.o-1].toLowerCase()+'.';
+  $('bandText').textContent='Your band this time: '+WORDS[c.o-1]+' ('+c.o+' of 4). The four bands, in order: '+WORDS.join(', ')+'.';
   if(first){$('shareText').value=shareText();liHref();}
   ['ctlBox','meanBox','trainerNote'].forEach(id=>$(id).classList.remove('hidden'));$('pasteBox').classList.add('hidden');
   drawColl();}
 function drawColl(){const L=coll();$('collBox').classList.toggle('hidden',!L.length);
   $('collTitle').textContent='Your collection - '+L.length+' of '+TOTAL+' personas';
-  $('coll').innerHTML=L.map(x=>{const A=ANCHORS[x.a];if(!A)return '';const nm=A.ps[x.i]?A.ps[x.i][0]:'';
+  $('coll').innerHTML=L.map(x=>{const A=ANCHORS[x.a];if(!A)return '';const nm=A.ps[(x.i|0)%A.ps.length][0];
     return '<div class="tile" style="--c:'+A.c+'"><b>'+esc(nm)+'</b><span>'+esc(PILLARS[A.p].bands[(x.o||1)-1])+' &middot; '+esc(A.name)+'</span></div>';}).join('');}
 function open(c){if(!valid(c)){return false;}CUR=c;$('nameIn').value=c.n||'';$('showName').checked=!!c.n;keep(c);render(true);return true;}
 function blank(){PERSONA.blank($('card'));
