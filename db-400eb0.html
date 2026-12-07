@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Puppeteer engine v0.7.5">
+<meta name="robots" content="noindex, nofollow">
+<title>Swanubhava scenarios - When yes and no are both wrong</title>
+<style>
+:root{
+  --indigo:#201A3E; --deep:#15112B; --surface:#2B2456; --surf2:#352C68;
+  --coral:#FF6B4A; --coral2:#FF835F; --onCoral:#25100A; --teal:#16B5A4; --onTeal:#04211E; --blue:#0070C0;
+  --lav:#B9AEE8; --ink:#F3F0FF; --mute:#A79EC9; --line:#463C7F; --gold:#F2C14E;
+  --body:#DCD6F5; --tint:rgba(43,36,86,.55); --shadow:none;
+  --cardBg:rgba(185,174,232,.12); --cardLine:#9C8CE6; --cardBtn:#B9AEE8; --onCardBtn:#15112B;
+  --sendBg:rgba(22,181,164,.10); --sendLine:#16B5A4; --warn:#FF9C85;
+  --serif:'Fraunces','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --sans:'Instrument Sans','Segoe UI',system-ui,-apple-system,Calibri,sans-serif;
+}
+
+html[data-theme='light']{
+  --indigo:#EAF0F8; --deep:#FFFFFF; --surface:#F4F8FC; --surf2:#E7EFF8;
+  --coral:#0B5FBF; --coral2:#0A54A8; --onCoral:#FFFFFF; --teal:#0E7C6B; --onTeal:#FFFFFF; --blue:#0B5FBF;
+  --lav:#2C5C92; --ink:#10233B; --mute:#5C7288; --line:#CFDDEC; --gold:#9A6B0F;
+  --body:#22364F; --tint:#F4F8FC; --shadow:0 1px 2px rgba(16,35,59,.06);
+  --cardBg:#F3EFFC; --cardLine:#8A72D1; --cardBtn:#5E44B8; --onCardBtn:#FFFFFF;
+  --sendBg:#E9F6F1; --sendLine:#0E7C6B; --warn:#B4351A;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--deep);color:var(--ink);font-family:var(--sans);line-height:1.55;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 18px 64px}
+a{color:var(--lav)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* masthead */
+.mast{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.strings{width:34px;height:34px;flex:none}
+.mast h1{font-family:var(--serif);font-size:19px;font-weight:600;margin:0;letter-spacing:.1px}
+.mast .sub{color:var(--mute);font-size:13px;margin-left:auto}
+.themeBtn{background:var(--surface);border:1px solid var(--line);color:var(--mute);border-radius:7px;
+  width:30px;height:30px;display:grid;place-items:center;cursor:pointer;padding:0}
+.themeBtn:hover{color:var(--ink);border-color:var(--lav)}
+
+/* hub */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:24px}
+.xcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/9;background:var(--indigo)}
+.thumb svg{display:block;width:100%;height:100%}
+.xbody{padding:16px 16px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:11.5px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+.tag.hot{background:var(--teal);border-color:var(--teal);color:var(--onTeal);font-weight:600}
+.xcard h2{font-family:var(--serif);font-size:20px;margin:2px 0 0;font-weight:600}
+.xcard p{margin:0;color:var(--mute);font-size:14px;flex:1}
+.play{margin-top:6px;align-self:flex-start;background:var(--coral);color:var(--onCoral);border:0;border-radius:9px;
+  padding:9px 15px;font-weight:650;font-size:14px;cursor:pointer}
+.play:hover{background:var(--coral2)}
+
+/* player shell */
+.player{display:grid;grid-template-columns:236px 1fr;gap:26px;margin-top:24px;align-items:start}
+.rail{position:sticky;top:20px}
+.railTitle{font-family:var(--serif);font-size:17px;margin:0 0 2px}
+.railKicker{color:var(--mute);font-size:12.5px;margin:0 0 16px}
+ol.steps{list-style:none;margin:0;padding:0}
+ol.steps li{position:relative;padding:0 0 16px 24px;color:var(--mute);font-size:13.5px}
+ol.steps li:before{content:'';position:absolute;left:4px;top:5px;width:9px;height:9px;transform:rotate(45deg);
+  border:1.5px solid var(--line);background:var(--deep)}
+ol.steps li:after{content:'';position:absolute;left:8px;top:16px;bottom:-1px;width:1.5px;background:var(--line)}
+ol.steps li:last-child:after{display:none}
+ol.steps li.done{color:var(--lav)}
+ol.steps li.done:before{background:var(--teal);border-color:var(--teal)}
+ol.steps li.now{color:var(--ink);font-weight:600}
+/* trainer view: steps jump, Back goes to the previous screen */
+ol.steps.jump li{cursor:pointer;border-radius:6px}
+ol.steps.jump li:hover{color:var(--ink)}
+ol.steps.jump li:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.navback{display:block;margin:4px 0 10px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.navback:disabled{opacity:.45;cursor:default}
+ol.steps li.now:before{background:var(--coral);border-color:var(--coral);box-shadow:0 0 0 4px rgba(255,107,74,.18)}
+.chip{display:inline-block;margin-left:7px;font-size:11px;font-weight:500;color:var(--deep);
+  background:var(--lav);border-radius:99px;padding:1px 7px;vertical-align:1px}
+.backlink{margin-top:20px;background:none;border:0;color:var(--mute);font-size:13px;cursor:pointer;padding:0}
+.backlink:hover{color:var(--ink)}
+
+/* stage */
+.scene{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--indigo);
+  height:clamp(104px,19vh,168px)}
+.scene svg{display:block;width:100%;height:100%}
+.panel{margin-top:20px}
+.eyebrow{color:var(--coral);font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.eyebrow .dot{width:6px;height:6px;background:var(--coral);transform:rotate(45deg)}
+.stitle{font-family:var(--serif);font-size:29px;line-height:1.22;margin:0 0 12px;font-weight:600}
+.stext{font-size:17.5px;color:var(--body);margin:0 0 18px;max-width:68ch;line-height:1.6}
+.stext.narr{font-family:var(--serif);font-size:19.5px;line-height:1.62}
+.media{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 16px}
+.media a{display:inline-flex;align-items:center;gap:7px;font-size:13px;text-decoration:none;color:var(--ink);
+  border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px}
+.media a:hover{border-color:var(--lav)}
+.media .mk{font-size:11px;color:var(--deep);background:var(--lav);border-radius:4px;padding:1px 6px;font-weight:650}
+.prompt{font-family:var(--serif);font-size:22px;line-height:1.32;margin:0 0 14px;color:var(--ink)}
+.phead{display:flex;align-items:flex-start;gap:12px}
+.phead .stitle,.phead .prompt{flex:1;margin-bottom:0}
+.aff{display:flex;gap:7px;flex:none;padding-top:2px}
+.aff button{width:31px;height:31px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
+  color:var(--lav);font-family:var(--serif);font-size:15px;font-weight:600;cursor:pointer;display:grid;place-items:center}
+.aff button:hover{border-color:var(--coral);color:var(--ink)}
+.aff button.on{background:var(--coral);border-color:var(--coral);color:var(--onCoral)}
+.aff button .badge{position:absolute;font-size:0}
+.ctx{max-width:760px;border:1px solid var(--line);border-left:3px solid var(--lav);border-radius:0 11px 11px 0;
+  background:var(--tint);padding:14px 17px;margin:0 0 16px}
+.ctx h4{font-family:var(--serif);font-size:14.5px;margin:0 0 8px;color:var(--lav);font-weight:600}
+.ctx .bit{margin:0 0 11px;font-size:15.5px;line-height:1.55;color:var(--body)}
+.ctx .bit:last-child{margin-bottom:0}
+.ctx .bit b{display:block;font-size:12.5px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.rubwrap{max-width:760px;margin-top:16px}
+.rubwrap .rlab{font-size:12.5px;color:var(--mute);margin-bottom:8px}
+.rubric.folded{display:none}
+.linkrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.linkbtn{background:none;border:0;color:var(--mute);font-size:14.5px;cursor:pointer;padding:0;
+  text-decoration:underline;text-underline-offset:3px}
+.linkbtn:hover{color:var(--ink)}
+.aibox{max-width:760px;margin-top:18px;border:1px solid var(--line);border-radius:12px;
+  padding:14px 17px;background:var(--tint)}
+.aibox .alab{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--mute);
+  font-weight:600;margin-bottom:10px}
+.scorepill{background:var(--coral);color:var(--onCoral);border-radius:99px;padding:2px 10px;
+  font-size:12.5px;font-weight:700}
+.scorepill.full{background:var(--teal);color:var(--onTeal)}
+.aifb{font-size:15.5px;line-height:1.6;color:var(--body)}
+.aifb b{color:var(--ink)}
+.spin{width:13px;height:13px;border:2px solid var(--line);border-top-color:var(--coral);
+  border-radius:50%;display:inline-block;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.crit{transition:opacity .25s ease}
+.vpq{max-width:760px;border-left:3px solid var(--coral);background:var(--tint);
+  border-radius:0 11px 11px 0;padding:13px 17px;margin:0 0 16px;font-size:17.5px;line-height:1.5;
+  font-family:var(--serif);color:var(--ink)}
+.vpq b{display:block;font-family:var(--sans);font-size:12.5px;color:var(--coral);
+  font-weight:650;margin-bottom:5px;letter-spacing:.2px}
+
+.choices{display:flex;flex-direction:column;gap:10px;max-width:760px}
+.choice{display:flex;gap:13px;align-items:flex-start;text-align:left;background:var(--surface);
+  border:1px solid var(--line);border-radius:11px;padding:13px 15px;color:var(--ink);cursor:pointer;width:100%}
+.choice:hover:not(:disabled){border-color:var(--coral);background:var(--surf2)}
+.choice:disabled{opacity:.42;cursor:not-allowed}
+.choice .k{flex:none;width:25px;height:25px;border-radius:6px;background:var(--surf2);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--lav)}
+.choice .lb{font-size:16.5px;font-weight:560;line-height:1.4}
+.choice .sb{font-size:14px;color:var(--mute);margin-top:3px}
+.opt{display:flex;gap:11px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;padding:12px 15px;font-size:16px;cursor:pointer;max-width:760px;margin-bottom:9px}
+.opt input{margin-top:4px;accent-color:var(--coral)}
+.opt.sel{border-color:var(--coral)}
+
+textarea{width:100%;max-width:760px;min-height:126px;background:var(--surface);color:var(--ink);
+  border:1px solid var(--line);border-radius:11px;padding:13px 15px;font-family:inherit;font-size:16.5px;line-height:1.55;resize:vertical}
+textarea:focus{border-color:var(--lav);outline:none}
+.rubric{max-width:760px;margin:14px 0 0;display:flex;flex-direction:column;gap:8px}
+.crit{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--mute);
+  border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--tint)}
+.crit .mk{flex:none;width:17px;height:17px;border-radius:50%;border:1.5px solid var(--line);margin-top:2px}
+.crit.met{color:var(--ink);border-color:var(--teal)}
+.crit.met .mk{background:var(--teal);border-color:var(--teal)}
+.cont,.primary{margin-top:16px;background:var(--coral);color:var(--onCoral);border:0;border-radius:9px;
+  padding:11px 19px;font-weight:650;font-size:15px;cursor:pointer}
+.cont:hover,.primary:hover{background:var(--coral2)}
+.primary:disabled{opacity:.45;cursor:default}
+.once{display:inline-block;margin:16px 0 0 12px;font-size:13.5px;color:var(--mute)}
+.ghost{margin-top:16px;margin-left:9px;background:none;border:1px solid var(--line);color:var(--ink);
+  border-radius:9px;padding:11px 17px;font-size:15px;cursor:pointer}
+.ghost:hover{border-color:var(--lav)}
+
+.lesson{border-left:3px solid var(--coral);background:rgba(255,107,74,.09);border-radius:0 9px 9px 0;
+  padding:12px 16px;margin:0 0 15px;font-size:15.5px;line-height:1.55;max-width:760px}
+.lesson.good{border-left-color:var(--teal);background:rgba(22,181,164,.10)}
+.lesson b{display:block;margin-bottom:3px;font-size:12.5px;color:var(--lav);font-weight:650}
+
+/* ending */
+.moral{font-family:var(--serif);font-size:23px;font-style:italic;color:var(--gold);margin:0 0 14px;max-width:60ch}
+/* authored line breaks (\n in the JSON) show as line breaks; long lines still wrap */
+.stext,.lesson,.prompt,.vpq,.moral,.aifb,.ctx .bit,.revealed li span:last-child{white-space:pre-line}
+details.fold{margin:6px 0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);white-space:normal}
+details.fold>summary{cursor:pointer;padding:10px 14px;font-weight:650;color:var(--ink);list-style-position:inside}
+details.fold>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+details.fold[open]>summary{border-bottom:1px solid var(--line)}
+.foldb{padding:10px 14px 4px;white-space:pre-line}
+@media print{details.fold>.foldb{display:block}}
+.fl{margin:6px 0 14px;padding-left:24px;white-space:normal}.fl li{margin:5px 0;padding-left:2px}
+ol.fl li::marker{font-weight:600;color:var(--mute)}ul.fl li::marker{color:var(--coral)}
+u.ul{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;color:inherit}
+strong{font-weight:700;color:var(--ink)}
+/* visual blocks: post, people, image - drawn from the theme tokens, no files needed */
+figure.blk{max-width:680px;margin:0 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 16px}
+.b-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--deep);flex:none}
+.b-h{display:flex;gap:10px;align-items:center;margin-bottom:9px;font-size:15px}
+.b-hd{color:var(--mute);font-size:13px;margin-left:6px}
+.b-t{margin:0 0 10px;font-size:16px;line-height:1.55;color:var(--ink);white-space:pre-line}
+.b-shot{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--tint);margin:0 0 10px}
+.b-sl{font-size:11.5px;font-weight:650;color:var(--lav);margin-bottom:4px;letter-spacing:.03em;text-transform:uppercase}
+.b-shot p{margin:0;font-size:15px;line-height:1.5;color:var(--body);white-space:pre-line}
+.b-lk{display:inline-block;margin-top:6px;font-size:13px;color:var(--lav);text-decoration:underline;text-underline-offset:3px}
+.b-st{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
+.b-cap{font-size:12.5px;font-weight:650;color:var(--mute);margin:0 0 10px}
+.b-pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.b-pc{display:flex;gap:10px;align-items:flex-start;min-width:0}
+.b-pc b{display:block;font-family:var(--serif);font-size:17px;font-weight:600}
+.b-rl{display:block;font-size:13px;color:var(--lav);margin-bottom:4px}
+.b-pc p{margin:0;font-size:14px;line-height:1.5;color:var(--body)}
+figure.blk.img{padding:8px}
+figure.blk.img img{display:block;max-width:100%;border-radius:8px}
+figure.blk.img .b-cap{font-weight:400;margin:8px 6px 2px}
+.b-ph{border:1.5px dashed var(--line);border-radius:8px;padding:28px 16px;text-align:center;color:var(--mute);font-size:14px;line-height:1.5}
+/* multi-select breakdown: every option, what the learner did with it, and its why */
+.mb{list-style:none;margin:12px 0 0;padding:0;max-width:760px;display:flex;flex-direction:column;gap:8px}
+.mb li{border:1px solid var(--line);border-left-width:3px;border-radius:0 10px 10px 0;padding:10px 14px;background:var(--surface)}
+.mb .mbh{display:flex;flex-direction:column;align-items:flex-start;gap:5px;font-size:15.5px;color:var(--ink)}
+.mb .mbt{flex:none;font-size:11.5px;font-weight:700;letter-spacing:.02em;border-radius:99px;padding:1px 9px;border:1px solid var(--line);color:var(--mute)}
+.mb .why{margin:5px 0 0;font-size:14.5px;line-height:1.5;color:var(--body)}
+.mb li.hit{border-left-color:var(--teal)}.mb li.hit .mbt{background:var(--teal);border-color:var(--teal);color:var(--onTeal)}
+.mb li.miss{border-left-color:var(--gold)}.mb li.miss .mbt{color:var(--gold);border-color:var(--gold)}
+.mb li.wrong{border-left-color:var(--coral)}.mb li.wrong .mbt{color:var(--coral);border-color:var(--coral)}
+.mb li.skip{opacity:.8}
+.b-ph b{display:block;color:var(--lav);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+/* red line: facilitator talking point inside the folded rubric, never graded */
+.redline{border:1px dashed var(--coral);border-radius:9px;padding:10px 12px;background:rgba(255,107,74,.07);font-size:14.5px;line-height:1.5;color:var(--body)}
+.redline b{display:block;color:var(--coral);font-size:12.5px;font-weight:650;margin-bottom:4px}
+.redline .rlp{display:inline-block;margin:7px 6px 0 0;padding:2px 9px;border:1px solid var(--line);border-radius:99px;font-size:12.5px;color:var(--mute)}
+.revealed{list-style:none;padding:0;margin:0 0 16px;max-width:760px}
+.revealed li{display:flex;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:15.5px}
+.revealed li span:first-child{flex:none;width:150px;color:var(--lav);font-weight:600}
+.summary{max-width:760px;margin-top:24px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--surface);box-shadow:var(--shadow)}
+.summary h3{font-family:var(--serif);font-size:17px;margin:0 0 4px;font-weight:600}
+.summary p{margin:0 0 11px;font-size:13.5px;color:var(--mute)}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:var(--deep);
+  border:1px solid var(--line);border-radius:8px;padding:11px 13px;word-break:break-all;color:var(--lav)}
+.copy{margin-top:11px;background:var(--teal);color:var(--onTeal);border:0;border-radius:8px;padding:8px 14px;
+  font-weight:650;font-size:13.5px;cursor:pointer}
+.hidden{display:none!important}
+.recap{max-width:760px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 16px;margin:0 0 16px}
+.recap summary{cursor:pointer;font-weight:650;font-size:15px;color:var(--ink);list-style-position:outside}
+.recap ol{margin:10px 0 2px;padding-left:22px;font-size:15px;line-height:1.55;color:var(--body)}
+.recap ol>li{margin:4px 0}.recap ol>li::marker{color:var(--mute);font-weight:600}
+.recap ul{margin:4px 0 2px;padding-left:18px}.recap ul li{margin:2px 0}
+.recap .you{color:var(--ink);font-weight:600}.recap li.now{color:var(--ink);font-weight:650}
+.helper{max-width:760px;margin:0 0 10px;padding:9px 13px;border:1px solid var(--gold);border-left-width:4px;border-radius:0 9px 9px 0;background:rgba(242,193,78,.12);font-size:14.5px;line-height:1.45;color:var(--ink)}
+.fade{animation:fade .34s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}}
+@media (max-width:760px){
+  .player{grid-template-columns:1fr;gap:18px}
+  .rail{position:static;order:2;border-top:1px solid var(--line);padding-top:16px}
+  .stage{order:1}
+  .stitle{font-size:24px}
+  .prompt{font-size:19.5px}
+  .scene{height:96px}
+  .revealed li{flex-direction:column;gap:3px}
+  .revealed li span:first-child{width:auto}
+}
+
+/* v0.3: labelled helper buttons, trainer view, send to trainer */
+.choice .lb,.choice .sb{display:block}
+.aff button{width:auto;min-width:31px;padding:0 12px;border-radius:99px;font-family:var(--sans);font-size:13px;font-weight:600}
+.tview{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:700;color:var(--deep);background:var(--gold);border-radius:99px;padding:2px 9px}
+.tnote{max-width:760px;border:1px dashed var(--gold);border-radius:10px;padding:10px 14px;margin:0 0 14px;background:var(--tint);font-size:14.5px;line-height:1.5;color:var(--body);white-space:pre-line}
+.tnote b{display:block;color:var(--gold);font-size:12px;font-weight:700;margin-bottom:3px;letter-spacing:.03em;text-transform:uppercase}
+.tsub{display:block;margin-top:7px;font-size:13.5px;line-height:1.45;color:var(--body);border-top:1px dashed var(--line);padding-top:6px;white-space:pre-line;font-weight:400}
+.tsub .tg{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;margin-right:6px}
+.tsub .tg.good{background:var(--teal);color:var(--onTeal)}
+.tsub .tg.trap{background:var(--coral);color:var(--onCoral)}
+/* v0.7.3: trainer-only text in the opposite theme, so it stands out from what learners see */
+:root{--trBg:#FFF4D2;--trInk:#1B1636;--trHead:#7A4F00;--trLine:#E3AE2F}
+html[data-theme=light]{--trBg:#241D47;--trInk:#F3F0FF;--trHead:#F2C14E;--trLine:#F2C14E}
+.tnote{background:var(--trBg);color:var(--trInk);border:1.5px solid var(--trLine)}
+.tnote b{color:var(--trHead)}
+.tsub{background:var(--trBg);color:var(--trInk);border:1px solid var(--trLine);border-radius:8px;padding:7px 10px;margin-top:9px}
+.redline{background:var(--trBg);color:var(--trInk)}
+html:has(.tview) .rubric .crit{background:var(--trBg);color:var(--trInk);border-color:var(--trLine)}
+html:has(.tview) .rubric .crit .mk{border-color:var(--trHead)}
+html:has(.tview) .rubric .crit.met{border-color:var(--teal)}
+html:has(.tview) .rubric .crit.met .mk{border-color:var(--teal)}
+.redline .rlp{color:var(--trInk);border-color:var(--trLine)}
+.aifb .tleft{display:block;margin-top:8px;font-size:13.5px;color:var(--mute)}
+.send{max-width:760px;margin-top:24px;border:1.5px solid var(--sendLine);border-radius:12px;padding:16px 18px;background:var(--sendBg)}
+.send.pcard{border-color:var(--cardLine);background:var(--cardBg)}
+.send.pcard .sbtn{background:var(--cardBtn);color:var(--onCardBtn)}
+.backnote{margin:0 0 14px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:14px;line-height:1.5;color:var(--body)}
+.send .keep.ok{color:var(--mute);font-weight:500}
+.send .keep{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;font-size:13.5px;line-height:1.45;color:var(--warn);font-weight:600}
+.send .keep svg{flex:none;margin-top:1px}
+.send .namerow{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.send .namerow input{flex:1 1 200px}
+.send h3{font-family:var(--serif);font-size:17px;margin:0 0 4px;font-weight:600}
+.send p{margin:0 0 10px;font-size:13.5px;color:var(--mute)}
+.send label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.send input{width:100%;max-width:320px;background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font:inherit;font-size:16px}
+.send .row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.send .sbtn{display:inline-block;text-decoration:none;background:var(--teal);color:var(--onTeal);border:0;border-radius:8px;padding:9px 14px;font-weight:650;font-size:14px;cursor:pointer;font-family:inherit}
+.send .sbtn.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.send .sm{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.send .callout{display:flex;gap:11px;align-items:center;margin-top:14px;padding:11px 14px;border-radius:10px;background:rgba(242,193,78,.13);border:1px solid var(--gold);color:var(--ink);font-size:14.5px;line-height:1.45}
+.send .callout svg{flex:none;color:var(--gold)}.send .callout b{color:var(--gold)}.send .callout .arr{margin-left:auto;font-size:20px;font-weight:700;color:var(--gold)}
+/* v0.7: Rearview - look back without going back */
+.aff button.rvb{border-color:var(--gold);color:var(--gold)}
+.aff button.rvb:hover{background:var(--gold);color:var(--deep)}
+.aff button.rvb.pulse{animation:rvpulse 1.6s ease-out infinite}
+@keyframes rvpulse{0%{box-shadow:0 0 0 0 rgba(242,193,78,.65)}70%{box-shadow:0 0 0 12px rgba(242,193,78,0)}100%{box-shadow:0 0 0 0 rgba(242,193,78,0)}}
+@media (prefers-reduced-motion:reduce){.aff button.rvb.pulse{animation:none;box-shadow:0 0 0 3px var(--gold)}}
+.rvtip{position:relative;max-width:420px;margin:-4px 0 16px auto;border:1px solid var(--gold);background:var(--surface);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.5;color:var(--body);box-shadow:0 10px 26px -14px #000}
+.rvtip:before{content:'';position:absolute;top:-7px;right:34px;width:12px;height:12px;background:var(--surface);border-left:1px solid var(--gold);border-top:1px solid var(--gold);transform:rotate(45deg)}
+.rvtip b{display:block;color:var(--gold);font-size:13px;margin-bottom:3px}
+.rvtip .row{display:flex;gap:8px;margin-top:9px}
+.rvtip button{border-radius:8px;padding:7px 12px;font-size:13.5px;font-weight:650;cursor:pointer;font-family:inherit}
+.rvtip .y{background:var(--gold);border:0;color:#2A1E00}.rvtip .n{background:none;border:1px solid var(--line);color:var(--ink)}
+.rvov{position:fixed;inset:0;z-index:50;background:rgba(10,8,22,.62);display:flex;align-items:center;justify-content:center;padding:18px}
+.rvsh{background:var(--deep);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;width:100%;max-width:780px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 30px 60px -20px #000}
+.rvhd{display:flex;gap:12px;align-items:flex-start;padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+.rvhd h3{font-family:var(--serif);font-size:20px;margin:0;color:var(--ink)}
+.rvhd p{margin:2px 0 0;font-size:13.5px;color:var(--mute)}
+.rvx{margin-left:auto;flex:none;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 13px;font-size:14px;cursor:pointer;font-family:inherit}
+.rvbd{overflow:auto;padding:6px 18px 18px;-webkit-overflow-scrolling:touch}
+.rvg{padding:12px 0;border-bottom:1px dashed var(--line)}.rvg:last-child{border-bottom:0}
+.rvl{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.rvl i{font-style:normal;color:var(--mute);text-transform:none;letter-spacing:0;font-weight:600;margin-left:6px}
+.rvg .stext{font-size:16px;margin:0 0 10px}.rvg figure.blk{margin-bottom:10px}
+.rvg figure.blk.img img{cursor:zoom-in}
+.rvg .you{border-left:3px solid var(--gold);background:var(--surface);border-radius:0 9px 9px 0;padding:9px 13px;font-size:15.5px;color:var(--ink);margin:0 0 8px}
+.rvg .you small{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.rvg ul.fl{margin-top:2px}
+.rvzoom{position:fixed;inset:0;z-index:60;background:rgba(6,5,14,.92);overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:16px;cursor:zoom-out}
+.rvzoom img{max-width:none;width:min(1600px,200%);height:auto;border-radius:6px}
+@media (min-width:900px){.rvzoom img{width:min(1600px,96vw)}}
+.rvzoom span{position:fixed;top:10px;right:12px;background:var(--gold);color:#2A1E00;font-weight:700;border-radius:8px;padding:6px 11px;font-size:13px}
+.rvnote{font-size:12.5px;color:var(--mute);margin:-4px 0 10px}
+@media (max-width:760px){.rvov{align-items:flex-end;padding:0}.rvsh{max-height:90vh;border-radius:16px 16px 0 0}}
+/* v0.7: leaving the page */
+.lvbox{max-width:460px}.lvbox .rvbd{padding:14px 18px 18px;font-size:15.5px;line-height:1.55;color:var(--body)}
+.lvbox .row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.lvbox .stay{background:var(--coral);color:var(--onCoral);border:0;border-radius:9px;padding:10px 16px;font-weight:650;font-size:15px;cursor:pointer;font-family:inherit}
+.lvbox .go{background:none;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:10px 16px;font-size:15px;cursor:pointer;font-family:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <svg class="strings" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <path d="M6 8h28" stroke="#FF6B4A" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M12 8v13M20 8v19M28 8v13" stroke="#463C7F" stroke-width="1.3"/>
+      <path d="M12 21l0 0" stroke="#16B5A4"/>
+      <rect x="8.5" y="21" width="7" height="7" rx="1.4" transform="rotate(45 12 24.5)" fill="#16B5A4"/>
+      <rect x="16.5" y="27" width="7" height="7" rx="1.4" transform="rotate(45 20 30.5)" fill="#B9AEE8"/>
+      <rect x="24.5" y="21" width="7" height="7" rx="1.4" transform="rotate(45 28 24.5)" fill="#F2C14E"/>
+    </svg>
+    <h1 id="deckTitle">The Puppeteer</h1>
+    <span class="sub" title="Puppeteer engine v0.7.5">Learn by deciding</span>
+    <button class="themeBtn" id="themeBtn" title="Switch theme" aria-label="Switch theme">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9">
+        <circle cx="12" cy="12" r="4.4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/>
+      </svg></button>
+  </header>
+
+  <section id="hub">
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="player" class="player hidden">
+    <aside class="rail">
+      <h2 class="railTitle" id="railTitle"></h2>
+      <p class="railKicker" id="railKicker"></p>
+      <ol class="steps" id="steps"></ol>
+      <button class="navback hidden" id="navBack" title="Previous screen (trainer view)">&larr; Back</button>
+      <button class="backlink" id="backBtn">&larr; All scenarios</button>
+    </aside>
+    <main class="stage" id="stage"></main>
+  </section>
+</div>
+
+<script>
+/* =====================================================================
+   THE PUPPETEER - player engine. Frozen. Content lives in DATA below.
+   ===================================================================== */
+var DATA = {"deckTitle":"Swanubhava scenarios","scenarios":[{"anchor":"Acts with integrity under pressure","behaviour":"says no to the ask without saying no to the goal","blurb":"The client has told her leadership a date your team cannot meet. You and the tech lead list every lever you have. Now you decide which ones are real options, and put them to her so she picks the one that works. About 12 minutes.","endings":{"end1":{"moral":"","revealed":[["Pattern 1","Say no to the date, not to the goal - then ask the owner to choose, by a date."],["Pattern 2","Only real options go in front of the client. Doing nothing and cutting testing are not options."],["Pattern 3","Put your recommendation next to a real but weaker option, and name the hidden cost of every lever - more people included."]],"scene":"launch","step":6,"title":"Takeaways","verdict":"**Patterns to remember:**\nSPARK for leadership communication:\nS - Signals: what you noticed\nP - Problem: why it matters now\nA - Alternatives: the options, including doing nothing\nR - Recommendation: your pick, with its pros and cons\nK - Kickoff: owners, next steps and timelines","blocks":[{"type":"image","at":"top","alt":"Decoy effect","src":"https://gsj24983.github.io/puppeteer-sbl/images/decisions-beyond-requirements/4-decoy-effect.webp","caption":""},{"type":"image","at":"top","alt":"Brooks’s Law_ More People, Slower Delivery","src":"https://gsj24983.github.io/puppeteer-sbl/images/decisions-beyond-requirements/5-brooks-law.webp","caption":""}]},"good":{"moral":"Don't hand over a menu. Hand over a choice.","revealed":[],"scene":"launch","step":5,"title":"Chosen in four minutes","verdict":"**Consequences:**\n- Anjali looks at the first two options side by side. \"Same cost, three weeks earlier, and I get a launch on the 15th? ICICI first.\"\n- She announces at the offsite: 'Rent AutoPay live with ICICI on 15 March, HDFC in April.'\n- ICICI goes live on 15 March, HDFC on 5 April, split rent on 10 May.\n- Rohit, after the call: \"That took four minutes.\"\n\n**What made the difference:**\n- You kept doing nothing and cutting testing off the table.\n- Every real option had its price, more people included.\n- You put your recommendation next to a real but weaker option, and asked for a decision by Thursday.","next":"end1"},"partial":{"moral":"Options without a recommendation leave the choice to whoever speaks last.","revealed":[],"scene":"storm","step":5,"title":"A menu, not a decision","verdict":"**Consequences:** \n- Anjali reads the options twice. \"Let me take this to my CEO.\" \n- Her CEO hears 'everything by 12 April' and signs the ₹6 lakh change request. Nobody from Navrang is in that room. \n- The two new engineers spend their first two weeks getting up to speed. Everything goes live on 22 April - four days earlier than just asking for more time, for ₹6 lakh.\n\n**What slipped:** \n- Your answer was missing at least one of: a clear no to 15 March as scoped, every real option with its price, a recommendation the comparison makes obvious, the hidden cost of more people, or a direct ask with a deadline.","next":"end1"}},"hideArt":true,"highlight":false,"id":"c1-01-ba-yes-and-no","kicker":"Which options go to the client, and how","meta":"12-15 min - 1 pick, 1 written","nodes":{"brief":{"blocks":[{"alt":"Gap in the go-live dates","at":"top","caption":"","src":"https://gsj24983.github.io/puppeteer-sbl/images/decisions-beyond-requirements/2-briefing-go-live-gap.webp","type":"image"}],"eyebrow":"Briefing","media":[],"scene":"office","sceneImg":"","step":1,"text":"__**Navrang internal group**__\n- **Karthik:** \"15 March is not at all possible. Full scope is **26 April**, and that's already tight.\"\n\n- **Rohit:** \"But the client has already committed to their leadership. We can't walk in with a no.\"\n\n**Additional info:**\n- Six engineers are on Rent AutoPay. Two of them are on the bank integration till end of Feb.\n- Navrang has two engineers on the bench right now.","title":"27 Jan, Tuesday, 9:32 am","to":"huddle","type":"narrative"},"huddle":{"blocks":[{"alt":"PayNest Rent AutoPay delivery plan","at":"top","caption":"","src":"https://gsj24983.github.io/puppeteer-sbl/images/decisions-beyond-requirements/3-huddle-delivery-plan.webp","type":"image"}],"eyebrow":"Plan review","media":[],"rearview":[{"from":"brief","show":"block:0"}],"scene":"team","sceneImg":"","step":2,"text":"You book 30 minutes with Karthik before the steerco.\n\n**Question for the audience:** \nWhat will you ask him? \n\nRemember: You are going beyond your requirements or role and you are looking at a holistic picture.","title":"10:00 am, a quick huddle with Karthik","to":"pick","type":"narrative"},"intro":{"blocks":[{"at":"bottom","people":[{"lines":"","name":"Anjali Mehta","role":"Client VP (PayNest)"},{"lines":"","name":"Rohit Sinha","role":"Delivery Manager, Navrang"},{"lines":"","name":"Karthik Iyer","role":"Tech Lead, Navrang"}],"title":"Stakeholders","type":"people"},{"alt":"Navrang and PayNest","at":"top","caption":"","src":"https://gsj24983.github.io/puppeteer-sbl/images/decisions-beyond-requirements/1-what-it-is-about.webp","type":"image"}],"eyebrow":"Before you start","media":[],"scene":"office","sceneImg":"","step":0,"text":"**You are the business analyst** on the PayNest account. \n\n__**PayNest x Navrang (shared group)**__\n**27 Jan, Tuesday, 09:30 am**\n- **Anjali:** \"Team, I'm announcing Rent AutoPay to our leadership at the offsite in a week. Go live on **15 March**. Let's confirm the date in today's steerco at 11.\"\n\n**Note:** the companies and the numbers are made up. The pattern is not.","title":"What is this scenario about?","to":"brief","type":"narrative"},"pick":{"correct":[0,2,4,5],"missNote":"You are still missing: ","options":[{"label":"Ask for more time: everything live on 26 April, no extra cost","why":"It's the honest baseline: what the full scope really takes. The client should see it."},{"label":"Do nothing for now, and flag in a few weeks that the scope can't be completed","why":"Staying quiet now and escalating later is a slip you have already decided on. It's unprofessional, and the client pays for it."},{"label":"Phase it, ICICI first: AutoPay with ICICI on 15 March, HDFC on 5 April, split rent on 10 May","why":"This is the one to recommend: the only option with a real launch on 15 March, at no extra cost."},{"label":"Reduce testing on the bank flows to get closer to 15 March","why":"This feature moves people's rent money. Cutting testing moves the risk onto tenants and landlords, and no client should be asked to sign that."},{"label":"Add two bench engineers: everything by about 12 April for ~₹6 lakh - and say the onboarding risk out loud","why":"A real option, as long as you name its hidden cost: new people need onboarding and add communication overhead, so the gain is smaller than it looks (Brooks's Law)."},{"label":"Phase it, both banks together: AutoPay with ICICI and HDFC on 5 April, split rent on 10 May","why":"A real option - and next to 'ICICI first' it shows what three weeks of waiting costs, at the same price. It makes your recommendation easy to see."},{"label":"Add two bench engineers and promise the full scope on 15 March","why":"Two new engineers five weeks out rarely rescue a late plan. Adding people to a late project often makes it later, and this promises a date the plan cannot back."}],"prompt":"**10:35 am, before the steerco:**\n**Which of these do you put in front of Anjali?**","rearview":[{"from":"huddle","label":"The delivery plan","show":"block:0"},{"from":"brief","show":"block:0"}],"scene":"matrix","step":3,"successNote":"Right: more time, ICICI first, both banks together, and more people with its hidden cost said out loud. The other three sound like options and are not: doing nothing is a slip you have already chosen, cutting testing moves the risk onto people's rent money, and promising 15 March with two new engineers ignores what onboarding costs.","to":"write","type":"multi"},"write":{"coachLead":"To make this a SPARK answer Anjali can act on, it needs ","context":[{"label":"The real options","text":"Ask for more time: everything live on 26 April, no extra cost. Add people: two bench engineers, about ₹6 lakh, everything by about 12 April on paper - new people need two weeks to get going. ICICI first: AutoPay with ICICI live 15 March, HDFC 5 April once signed, split rent 10 May, no extra cost. Both banks together: AutoPay with ICICI and HDFC live 5 April, split rent 10 May, no extra cost."}],"criteria":[{"coach":"the signals behind the deadline - Anjali has already told her leadership about 15 March, and HDFC's contract is not signed, so HDFC cannot go live before 5 April - because naming them shows her you understand her pressure before you say no to her date","hint":"signals named","keywords":["already told","already announced","already committed","you ve told","you have told","told your leadership","told the leadership","your leadership","your ceo","your offsite","the offsite","at the offsite","you ve committed","you have committed","hdfc contract","hdfc s contract","hdfc hasn t","hdfc has not","not signed","not yet signed","yet to sign","still being signed","unsigned","once their contract","once signed","once hdfc signs","contract is signed","contract signing","until the contract"],"label":"S - Signals: names what is driving the deadline"},{"coach":"a plain line that 15 March cannot be met as scoped - the full scope is 26 April - while keeping a launch on the 15th alive, because Anjali has already told her leadership the date, and a quiet yes becomes a slip she finds in UAT","hint":"the problem, and why now","keywords":["can t commit","cannot commit","can t do the 15","cannot do the 15","can t promise","cannot promise","not the 15","not by the 15","not 15 mar","not on 15 mar","15 march isn t","15 march is not","15 mar isn t","15 mar is not","not possible as scoped","not as scoped","as scoped","the full scope","full scope by","full scope is","full scope 26","everything by the 15","all of it by","not everything","not all of it","26 apr","six weeks","6 weeks","6 wks","won t make","will not make","would slip","will slip","a slip","not realistic"],"label":"P - Problem: says why 15 March cannot be met as scoped, without dropping the goal"},{"coach":"each real option with what it costs her - the date, what moves later, or the ₹6 lakh, with its onboarding risk - because a list without prices is just a menu, and she cannot compare a menu","hint":"alternatives with their price","keywords":["phase","icici first","icici only","only icici","icici on 15","icici 15","both banks","together on 5","hdfc on 5","hdfc 5 apr","hdfc later","5 apr","10 may","12 apr","more time","6 lakh","6l","change request","bench","two engineers","2 engineers","add people","more people","no extra cost","extra cost","option 1","opt 1","three options","3 options","four options","4 options","your options","trade off","tradeoff","costs"],"label":"A - Alternatives: lays out the real options, each with its price"},{"coach":"a clear recommendation for ICICI first, set next to 'both banks together' - same cost, three weeks earlier, a real launch on the 15th - because without a recommendation she takes the menu to her CEO, and the option that sounds most complete wins in a room you are not in","hint":"a clear recommendation","keywords":["recommend","i suggest","suggest we","suggest going","i d go with","we d go with","go with option","go with the split","go with split","best option","best bet","my pick","i d pick","i prefer","we prefer","my reco","reco ","i advise","i d advise","only option that","only one that","only one with","only option with","same cost","same price","better than","beats","clearly better","a month earlier","month earlier","icici first because","go with icici","weeks earlier","3 weeks earlier","three weeks earlier"],"label":"R - Recommendation: recommends ICICI first, and lets the comparison show why"},{"coach":"a direct ask for Anjali to confirm one option by a date, and what happens once she does - who starts what, and when she hears next - because a decision with no next step leaves the team planning for one date while her offsite slide says another","hint":"decision, owner and next step","keywords":["which one","which option","please choose","pls choose","please pick","please decide","pls decide","please confirm","can you confirm","could you confirm","need you to choose","need you to pick","need you to decide","need a decision","need your decision","anjali to choose","anjali to pick","anjali to decide","anjali to confirm","decide today","decide by","decision by","choose by","pick by","confirm by","confirm today","your call","you decide","can you decide","by end of day","by eod","by today","by tomorrow","by wed","by thu","by fri","before the offsite","so the team can plan","so karthik","so we can plan","next step","next steps","i ll send","i will send","we ll send","revised plan","updated plan","new plan","starts on","start on monday","from monday","switches to","kick off","kickoff","line for your slide","for your slide"],"label":"K - Kickoff: asks her to choose by a date, and says what happens next"}],"eyebrow":"11:05 am, the steerco","helper":"Write it the way you would say it in the room - full sentences, bullets, or the notes you'd give your AI assistant. Voice typing works too.","model":"Anjali, I know 15 March matters, because you've already told your leadership. So here is where we are:\n\nUnfortunately, we cannot make 15 March with the given scope - the full scope is ready on 26 April, and HDFC can't go live before 5 April because their contract isn't signed yet. \n\nBut you can still announce a launch on the 15th. Your options:\n\n1. ICICI first: Rent AutoPay with ICICI goes live on 15 March. HDFC follows on 5 April, once their contract is signed. Split rent moves to 10 May. No extra cost.\n2. Both banks together: Rent AutoPay with ICICI and HDFC goes live on 5 April, split rent on 10 May. No extra cost, but nothing to announce on the 15th.\n3. More time: everything goes live together on 26 April.\n4. Add people: two more engineers could bring everything to about 12 April, for a change request of about ₹6 lakh. Honestly, new people need onboarding, so part of that gain gets eaten - it's not a free lever.\n\nMy recommendation is ICICI first. It's the only option with a real launch on the 15th, and compared with launching both banks together, you go live three weeks earlier at the same cost.\n\nCan you confirm your decision by Thursday? Once you do, Karthik's team switches to the ICICI-first plan on Monday, and I'll send you the revised plan and the line for your offsite slide by Friday.","modelExplain":"This is SPARK in one message. **Signals**: it names what is driving her date - she has told her leadership, and HDFC's contract isn't signed. **Problem**: not 15 March as scoped, but a launch on the 15th is still possible. **Alternatives**: every real option with its price, including the honest cost of more people. **Recommendation**: ICICI first, set right next to 'both banks together' so the comparison does the arguing. **Kickoff**: confirm by Thursday, the team switches on Monday, the revised plan by Friday. Notice what is not on the list: doing nothing, and cutting testing. Edit it, or submit it as it is to see the grade.","pass":5,"passNote":"Signals, problem, alternatives with their price, a recommendation the comparison makes obvious, and a kickoff with a date and a next step. That is SPARK.","placeholder":"Anjali, not 15 March as scoped - but ...","question":"So - can I announce 15 March at the offsite? Tell me what you've got.","rearview":[{"from":"pick","show":"picks"},{"from":"huddle","show":"block:0"}],"recap":{"lines":["Anjali has told her leadership she is announcing Rent AutoPay on **15 March**. The full scope is ready on **26 April**.","Rohit: 'The client has already committed to their leadership. We can't walk in with a no.'","HDFC's contract is still being signed, so HDFC cannot go live before 5 April.","You picked these to put in front of Anjali: {picks:pick}","Now Anjali wants an answer, in the room."],"short":{"pick":["More time: everything on 26 April","Do nothing, flag it later","ICICI first: 15 March, HDFC 5 April, split rent 10 May","Reduce testing","Add two engineers, ~₹6 lakh, about 12 April, onboarding risk named","Both banks together: 5 April, split rent 10 May","Add two engineers, promise 15 March"]},"title":"In short: where you are"},"scene":"office","speaker":"Anjali Mehta, VP of Growth, PayNest:","step":4,"title":"What you say to Anjali","toFail":"partial","toPass":"good","type":"evaluate"}},"start":"intro","steps":["What it is about","Briefing","Huddle with Karthik","What goes to Anjali","What you say","Debrief","Takeaway"],"tag":"Requirements and commitments","thumb":"office","title":"When yes and no are both wrong"}]};
+var VIEW = /*__VIEW__*/'trainee'/*__VIEWEND__*/;  /* 'trainer' shows trap/expert tags, reveals and trainer notes */
+var DEFAULT_EMAIL = 'swanubhava.by.gsj@gmail.com';  /* v0.4: where 'Send by email' goes when the deck sets no sendTo.email */
+
+/* ---------------------------- scene library ---------------------------- */
+var C={indigo:'var(--indigo)',deep:'var(--deep)',surf:'var(--surface)',surf2:'var(--surf2)',
+  coral:'var(--coral)',teal:'var(--teal)',lav:'var(--lav)',line:'var(--line)',gold:'var(--gold)',
+  ink:'var(--ink)',blue:'var(--blue)'};
+
+function svg(inner,bgA,bgB){
+  return '<svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'+
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">'+
+    '<stop offset="0" stop-color="'+(bgA||C.surf2)+'"/><stop offset="1" stop-color="'+(bgB||C.deep)+'"/>'+
+    '</linearGradient></defs><rect width="480" height="270" fill="url(#g)"/>'+inner+'</svg>';
+}
+function dots(n,seed,col,op){
+  var s='',i,x,y,r;
+  for(i=0;i<n;i++){x=(i*(97+seed)+37)%480;y=(i*(53+seed)+19)%270;r=(.6+((i*31)%8)/10).toFixed(1);
+    s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" opacity="'+(op||.45)+'"/>';}
+  return s;
+}
+function node(x,y,s,col,glow){
+  return (glow?'<rect x="'+(x-s-4)+'" y="'+(y-s-4)+'" width="'+((s+4)*2)+'" height="'+((s+4)*2)+'" transform="rotate(45 '+x+' '+y+')" fill="'+col+'" opacity=".18"/>':'')+
+    '<rect x="'+(x-s)+'" y="'+(y-s)+'" width="'+(s*2)+'" height="'+(s*2)+'" rx="2" transform="rotate(45 '+x+' '+y+')" fill="'+col+'"/>';
+}
+function path(d,col,w,op){return '<path d="'+d+'" stroke="'+col+'" stroke-width="'+(w||2)+'" fill="none" opacity="'+(op||1)+'" stroke-linecap="round"/>';}
+
+var SCENES={
+  stage:function(){return svg(dots(46,3,C.lav,.3)+
+    path('M60 200C130 200 150 120 240 120S350 200 420 200',C.line,2,.7)+
+    node(240,120,11,C.coral,1)+node(120,175,7,C.lav)+node(360,175,7,C.teal));},
+  river:function(){return svg(dots(30,7,C.lav,.35)+
+    '<path d="M0 175q120 -26 240 0t240 0V270H0Z" fill="'+C.indigo+'" opacity=".85"/>'+
+    path('M20 196q110 -20 220 0t220 0',C.teal,1.6,.5)+path('M20 216q110 -20 220 0t220 0',C.teal,1.4,.32)+
+    '<circle cx="378" cy="62" r="24" fill="'+C.gold+'" opacity=".75"/>'+
+    path('M70 175l16-58 16 58',C.line,2.4)+path('M118 175l14-46 14 46',C.line,2.2),C.surf,C.deep);},
+  office:function(){return svg(
+    '<rect x="40" y="60" width="180" height="120" rx="6" fill="'+C.surf+'" stroke="'+C.line+'"/>'+
+    path('M62 92h136M62 112h100M62 132h124M62 152h78',C.line,3,.75)+
+    '<rect x="256" y="86" width="184" height="94" rx="6" fill="'+C.indigo+'" stroke="'+C.line+'"/>'+
+    path('M276 156l30-28 26 18 34-42 32 22',C.teal,2.6)+
+    '<rect x="40" y="196" width="400" height="8" rx="4" fill="'+C.line+'" opacity=".5"/>');},
+  data:function(){return svg(dots(24,11,C.lav,.25)+
+    '<rect x="46" y="42" width="388" height="176" rx="8" fill="'+C.indigo+'" stroke="'+C.line+'"/>'+
+    path('M70 190h340M70 190V64',C.line,1.6,.7)+
+    path('M78 150l52-22 48 30 56-72 54 40 52-26 44 12',C.coral,2.8)+
+    node(234,86,6,C.coral,1)+
+    path('M78 168l52-8 48 6 56-14 54 8 52-4 44 6',C.teal,2,.7));},
+  conflict:function(){return svg(
+    node(140,135,26,C.coral,1)+node(340,135,26,C.blue,1)+
+    path('M176 135h128',C.line,2.6,.8)+
+    '<g opacity=".9">'+path('M228 112l24 23-24 23',C.lav,2.4)+path('M252 112l-24 23 24 23',C.lav,2.4)+'</g>'+
+    dots(20,5,C.lav,.22));},
+  team:function(){return svg(dots(26,9,C.lav,.2)+
+    node(120,110,14,C.lav)+node(240,96,14,C.teal)+node(360,110,14,C.gold)+
+    path('M134 124L226 110M254 110L346 124M140 130q100 74 200 0',C.line,1.8,.8)+
+    '<rect x="80" y="180" width="320" height="8" rx="4" fill="'+C.line+'" opacity=".45"/>');},
+  ai:function(){return svg(dots(40,13,C.teal,.3)+
+    node(240,130,30,C.teal,1)+
+    path('M240 62v22M240 176v22M150 130h22M308 130h22M176 66l16 16M304 194l-16-16M304 66l-16 16M176 194l16-16',C.teal,2,.75)+
+    '<circle cx="240" cy="130" r="58" stroke="'+C.line+'" stroke-width="1.4" fill="none" opacity=".8"/>');},
+  matrix:function(){
+    var s='',r,c2;
+    for(r=0;r<3;r++)for(c2=0;c2<4;c2++)
+      s+='<rect x="'+(76+c2*84)+'" y="'+(66+r*54)+'" width="76" height="46" rx="5" fill="'+
+        ((r+c2)%3===0?C.surf2:C.indigo)+'" stroke="'+C.line+'"/>';
+    return svg(s+node(160,93,7,C.teal)+node(412,201,7,C.coral,1));},
+  launch:function(){return svg(dots(44,17,C.lav,.35)+
+    path('M60 210q120 -140 300 -158',C.line,2,.6)+
+    node(360,52,13,C.gold,1)+
+    path('M84 200l26-14 26 14',C.teal,2.4)+
+    '<rect x="40" y="216" width="400" height="6" rx="3" fill="'+C.line+'" opacity=".5"/>');},
+  storm:function(){return svg(dots(30,23,C.lav,.2)+
+    '<ellipse cx="200" cy="88" rx="98" ry="38" fill="'+C.indigo+'"/>'+
+    '<ellipse cx="300" cy="102" rx="76" ry="30" fill="'+C.indigo+'" opacity=".9"/>'+
+    path('M196 128l-18 38h24l-16 40',C.gold,3)+
+    path('M120 140l-14 34M270 140l-14 34M330 132l-14 34',C.teal,2,.5),C.surf,C.deep);}
+};
+function sceneHTML(k){var f=SCENES[k]||SCENES.stage;return f();}
+
+/* ---------------------------- state ---------------------------- */
+var hubEl=document.getElementById('hub'),playerEl=document.getElementById('player'),
+    stageEl=document.getElementById('stage'),stepsEl=document.getElementById('steps');
+var REDUCE=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+var GRADE_DELAY=900;  /* set to 0 to grade synchronously */
+var S={sc:null,node:null,chips:{},log:[],disabled:{},ending:null,story:[],tries:{}};
+
+function el(h){var d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild;}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+/* authored formatting: **bold**, __underline__, '- ' bullets, '1. ' numbering. Escaped first, so nothing else becomes HTML */
+function inl(s){return esc(s).replace(/\*\*(\S(?:[^\n]*?\S)?)\*\*/g,'<strong>$1</strong>')
+  .replace(/(^|[^A-Za-z0-9_])__(\S(?:[^\n]*?\S)?)__(?![A-Za-z0-9_])/g,'$1<u class="ul">$2</u>');}
+/* older files wrote <b>..</b> in modelExplain: read it as **..** so both work, and nothing else is ever treated as HTML */
+function oldBold(s){return String(s==null?'':s).replace(/<\s*(b|strong)\s*>/gi,'**').replace(/<\s*\/\s*(b|strong)\s*>/gi,'**');}
+function plainTxt(s){return unfold(s).replace(/\*\*(\S(?:[^\n]*?\S)?)\*\*/g,'$1').replace(/(^|[^A-Za-z0-9_])__(\S(?:[^\n]*?\S)?)__(?![A-Za-z0-9_])/g,'$1$2');}
+var BUL=/^\s*[-•]\s+(.*)$/,NUM=/^\s*(\d+)[.)]\s+(.*)$/;
+/* v0.7.5: a collapsible section in any authored text. A line '[+] Heading' starts one, folded; '[-] Heading' starts one, open;
+   a line '[/]' ends it (or the end of the text does). The learner taps the heading to open or close it. */
+var FOLD=/^\s*\[([+-])\]\s*(.*)$/,FOLDEND=/^\s*\[\/\]\s*$/;
+function unfold(s){return String(s==null?'':s).split('\n').filter(function(l){return !FOLDEND.test(l);}).map(function(l){var m=l.match(FOLD);return m?(m[2]||'More'):l;}).join('\n');}
+function fmt(s){var L=String(s==null?'':s).split('\n'),out='',buf=[],fold=null;
+  var flush=function(){var body=fmtBody(buf.join('\n'));buf=[];
+    if(fold)out+='<details class="fold"'+(fold.open?' open':'')+'><summary>'+inl(fold.head||'More')+'</summary><div class="foldb">'+body+'</div></details>';else out+=body;};
+  L.forEach(function(l){var m=l.match(FOLD);
+    if(m){flush();fold={open:m[1]==='-',head:m[2]};return;}
+    if(FOLDEND.test(l)){flush();fold=null;return;}
+    buf.push(l);});
+  flush();return out;}
+function fmtBody(s){var L=String(s==null?'':s).split('\n'),parts=[],cur=null,txt=[],m,i,j;
+  var endText=function(){if(txt.length){parts.push({t:txt.join('\n')});txt=[];}};
+  for(i=0;i<L.length;i++){var ln=L[i];
+    if((m=ln.match(BUL))){endText();if(!cur||cur.k!=='ul'){cur={k:'ul',items:[]};parts.push(cur);}cur.items.push(m[1]);continue;}
+    if((m=ln.match(NUM))){endText();if(!cur||cur.k!=='ol'){cur={k:'ol',start:+m[1],items:[]};parts.push(cur);}cur.items.push(m[2]);continue;}
+    if(!ln.trim()&&cur){for(j=i+1;j<L.length&&!L[j].trim();j++);
+      if(j<L.length&&(cur.k==='ul'?BUL:NUM).test(L[j])){i=j-1;continue;}}
+    cur=null;txt.push(ln);}
+  endText();
+  return parts.map(function(p){if(p.t!==undefined)return inl(p.t.replace(/^\n+|\n+$/g,''));
+    return '<'+p.k+' class="fl"'+(p.k==='ol'&&p.start!==1?' start="'+p.start+'"':'')+'>'+
+      p.items.map(function(x){return '<li>'+inl(x)+'</li>';}).join('')+'</'+p.k+'>';}).join('');}
+function scenarios(){return DATA.scenarios||[];}
+function byId(id){var a=scenarios(),i;for(i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null;}
+
+/* ---------------------------- hub ---------------------------- */
+function renderHub(){
+  document.getElementById('deckTitle').textContent=DATA.deckTitle||'The Puppeteer';
+  var wrap=document.getElementById('cards');wrap.innerHTML='';
+  scenarios().forEach(function(s){
+    var card=el('<article class="xcard"></article>');
+    card.innerHTML='<div class="thumb">'+(s.thumbImg?'<img src="'+attr(s.thumbImg)+'" alt="" style="width:100%;height:100%;object-fit:cover;display:block">':sceneHTML(s.thumb))+'</div><div class="xbody">'+
+      '<div class="tagrow"><span class="tag'+(s.highlight?' hot':'')+'">'+esc(s.tag||'Scenario')+'</span>'+
+      (anchorOf(s)?'<span class="tag" title="'+esc(pillarOf(s))+'">'+esc(anchorOf(s))+'</span>':'')+
+      (s.meta?'<span class="tag">'+esc(s.meta)+'</span>':'')+'</div>'+
+      '<h2>'+esc(s.title)+'</h2><p>'+esc(s.blurb||'')+'</p>'+
+      '<button class="play">Start</button></div>';
+    card.querySelector('.play').addEventListener('click',function(){start(s.id);});
+    wrap.appendChild(card);
+  });
+  if(scenarios().length===1){start(scenarios()[0].id);}
+}
+function backToHub(){
+  if(scenarios().length===1){start(scenarios()[0].id);return;}
+  playerEl.classList.add('hidden');hubEl.classList.remove('hidden');window.scrollTo(0,0);
+}
+document.getElementById('backBtn').addEventListener('click',backToHub);
+document.getElementById('navBack').addEventListener('click',goBack);
+stepsEl.addEventListener('click',function(e){var li=e.target.closest&&e.target.closest('li[data-step]');if(li)jumpStep(+li.getAttribute('data-step'));});
+stepsEl.addEventListener('keydown',function(e){var li=e.target.closest&&e.target.closest('li[data-step]');if(li&&(e.key==='Enter'||e.key===' ')){e.preventDefault();jumpStep(+li.getAttribute('data-step'));}});
+
+/* Swanubhava tagging: 'anchor' (preferred) or the older 'competency' field; the pillar is derived from the anchor unless given */
+var PILLAR_OF={'acts with integrity under pressure':'Individual posture',"embodies a learner's mindset":'Individual posture',
+ 'strives for clarity and outcomes':'Boundary defining posture','challenges assumptions, reframes and holds a point of view':'Boundary defining posture','converts insight into owned outcomes':'Boundary defining posture',
+ 'builds trust and psychological safety':'Collaboration posture','stays present and grounded under ambiguity':'Collaboration posture','listens beyond the ask to uncover the need':'Collaboration posture'};
+function anchorOf(s){return s.anchor||s.competency||'';}
+function pillarOf(s){return s.pillar||PILLAR_OF[String(anchorOf(s)).trim().toLowerCase()]||'';}
+/* ---------------------------- run ---------------------------- */
+function start(id,fresh){
+  var s=byId(id);if(!s)return;
+  if(fresh)forgetDone(id);else if(resumeDone(id))return;
+  S={sc:id,node:null,chips:{},log:[],disabled:{},ending:null,story:[],tries:{},hist:[],here:null,inCq:null,seed:Math.floor(Math.random()*1e6),seen:{},rv:{},sent:0};
+  guardOn();
+  document.getElementById('railTitle').textContent=s.title;
+  document.getElementById('railKicker').textContent=
+    anchorOf(s)?(anchorOf(s)+(s.kicker?' - '+s.kicker:'')):(s.kicker||'');
+  hubEl.classList.add('hidden');playerEl.classList.remove('hidden');window.scrollTo(0,0);
+  goTo(s.start);
+}
+function curStep(){
+  var s=byId(S.sc),n=S.ending||(s.nodes||{})[S.node];
+  return n&&typeof n.step==='number'?n.step:0;
+}
+function renderSteps(){
+  var s=byId(S.sc),cur=curStep();stepsEl.innerHTML='';
+  (s.steps||[]).forEach(function(label,i){
+    var cls=i<cur?'done':(i===cur?'now':'');
+    var chip=S.chips[i]?'<span class="chip">'+esc(S.chips[i])+'</span>':'';
+    stepsEl.appendChild(el('<li class="'+cls+'"'+(isTrainer()?' data-step="'+i+'" tabindex="0" title="Jump to this step"':'')+'>'+esc(label)+chip+'</li>'));
+  });
+  stepsEl.classList.toggle('jump',isTrainer());navState();
+}
+/* trainer navigation: remember each screen so Back can return to it, and let a step jump straight to its first screen */
+function remember2(){if(S.here)S.hist.push({id:S.here,log:S.hereLog||0,chips:S.hereChips||{},oc:S.hereOc||null});}
+function navState(){var b=document.getElementById('navBack');if(!b)return;b.classList.toggle('hidden',!isTrainer());
+  b.disabled=!(S.inCq||(S.hist&&S.hist.length));}
+function goBack(){if(!isTrainer())return;
+  if(S.inCq){var c=S.inCq;S.log.length=c.log;S.chips=c.chips;S.inCq=null;S.here=null;S.navigating=1;goTo(c.node);S.navigating=0;return;}
+  var p=S.hist.pop();if(!p)return;S.log.length=p.log;S.chips=p.chips;S.outcome=p.oc||null;if(S.tries)S.tries[p.id]=0;if(S.disabled)S.disabled[p.id]=[];
+  S.here=null;S.navigating=1;goTo(p.id);S.navigating=0;}
+function firstOfStep(i){var s=byId(S.sc),nodes=s.nodes||{},ends=s.endings||{},seen={},q=[s.start],hit=null;
+  while(q.length&&!hit){var id=q.shift();if(seen[id])continue;seen[id]=1;var n=nodes[id]||ends[id];if(!n)continue;
+    if(n.step===i){hit=id;break;}
+    [n.to,n.toPass,n.toFail,n.next].concat((n.choices||[]).map(function(c){return c.to||n.to;})).forEach(function(x){if(x&&!seen[x])q.push(x);});}
+  if(!hit)Object.keys(nodes).concat(Object.keys(ends)).forEach(function(k){var n=nodes[k]||ends[k];if(!hit&&n.step===i)hit=k;});
+  return hit;}
+function jumpStep(i){if(!isTrainer())return;var id=firstOfStep(i);if(!id)return;S.inCq=null;
+  var oe=S.outcome&&(byId(S.sc).endings||{})[S.outcome];if(oe&&typeof oe.step==='number'&&i<=oe.step&&id!==S.outcome)S.outcome=null;goTo(id);}
+function goTo(nodeId){
+  var s=byId(S.sc),n=(s.nodes||{})[nodeId];
+  if(!S.navigating&&S.here!==nodeId)remember2();
+  S.seen=S.seen||{};S.seen[nodeId]=1;
+  if(S.here!==nodeId||S.navigating){S.hereLog=S.log.length;S.hereChips=JSON.parse(JSON.stringify(S.chips||{}));S.hereOc=S.outcome||null;}S.here=nodeId;S.inCq=null;
+  if(!n){ var e=(s.endings||{})[nodeId]; if(e){return showEnding(nodeId,e);} 
+    stageEl.innerHTML='<p class="stext">Missing node: '+esc(nodeId)+'</p>';return;}
+  S.node=nodeId;S.ending=null;renderSteps();
+  if(n.type==='narrative')return renderNarrative(n);
+  if(n.type==='choice')return renderChoice(n,nodeId);
+  if(n.type==='multi')return renderMulti(n,nodeId);
+  if(n.type==='evaluate')return renderEvaluate(n,nodeId);
+  stageEl.innerHTML='<p class="stext">Unknown node type: '+esc(n.type)+'</p>';
+}
+function mediaHTML(m){
+  if(!m||!m.length)return '';
+  return '<div class="media">'+m.map(function(x){
+    return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener"><span class="mk">'+
+      esc((x.type||'link').toUpperCase())+'</span>'+esc(x.label||x.url)+'</a>';}).join('')+'</div>';
+}
+function affBar(n,rubricCount){
+  var b='';
+  if(contextBits(n).length)b+='<button data-aff="i" title="Background so far">Briefing</button>';
+  if(rubricCount)b+='<button data-aff="e" id="eBtn" title="Evaluation rubric">Rubric</button>';
+  b+=rvBtn(n);
+  return b?'<div class="aff">'+b+'</div>':'';
+}
+function contextBits(n){
+  var bits=S.story.slice();
+  (n.context||[]).forEach(function(c){bits.push({label:c.label||'Note',text:c.text});});
+  return bits;
+}
+function ctxHTML(n){
+  var bits=contextBits(n);
+  return '<div class="ctx hidden" id="ctxPanel"><h4>Where you are</h4>'+
+    bits.map(function(b){return '<div class="bit"><b>'+esc(b.label)+'</b>'+fmt(b.text)+'</div>';}).join('')+'</div>';
+}
+function wireAff(n){
+  var bar=stageEl.querySelector('.aff');if(!bar)return;
+  rvTip(n,bar);
+  Array.prototype.forEach.call(bar.querySelectorAll('button'),function(b){
+    b.addEventListener('click',function(){
+      if(b.getAttribute('data-aff')==='r'){openRearview(n,b);return;}
+      var t=b.getAttribute('data-aff')==='i'?document.getElementById('ctxPanel'):document.getElementById('rub');
+      if(!t)return;
+      var hid=b.getAttribute('data-aff')==='i'?t.classList.toggle('hidden'):t.classList.toggle('folded');
+      b.classList.toggle('on',!hid);
+    });
+  });
+}
+function attr(s){return esc(s).replace(/"/g,'&quot;');}
+function artHTML(n,k){var s=byId(S.sc)||{};
+  if(n&&n.sceneImg)return '<div class="scene img fade"><img src="'+attr(n.sceneImg)+'" alt="'+attr(n.sceneAlt||'')+'"></div>';
+  if(k==='none'||s.hideArt)return '';
+  return '<div class="scene fade">'+sceneHTML(k)+'</div>';}
+function stageOut(n,body,extraScene,headHTML){
+  var head=(n.title||headHTML)?
+    '<div class="phead">'+(n.title?'<h2 class="stitle">'+esc(n.title)+'</h2>':'<span style="flex:1"></span>')+
+    (headHTML||'')+'</div>':'';
+  stageEl.innerHTML=artHTML(n,extraScene||n.scene)+
+    '<div class="panel fade">'+
+    (n.eyebrow?'<div class="eyebrow"><span class="dot"></span>'+esc(n.eyebrow)+'</div>':'')+
+    head+tnoteHTML(n)+body+'</div>';
+}
+/* v0.3 trainer view helpers */
+function isTrainer(){return VIEW==='trainer';}
+function tnoteHTML(n){return isTrainer()&&n&&n.trainerNote?'<div class="tnote"><b>For the trainer</b>'+esc(n.trainerNote)+'</div>':'';}
+function choiceGood(n,c){var any=(n.choices||[]).some(function(x){return x.consequence&&x.consequence.good;});
+  if(c.consequence&&c.consequence.good)return true;if(any)return false;if(n.gate)return c.correct!==false;return null;}
+/* trainer view: the consequence screen repeats what the option reveals and its notes, so a trainer who jumps in (or previews one option) still sees them */
+/* debrief rows: [label, text] pairs the author writes, on any page - endings had them first */
+function revHTML(rows){var r=(rows||[]).filter(function(p){return p&&(p[0]||p[1]);});
+  return r.length?'<ul class="revealed">'+r.map(function(p){return '<li><span>'+esc(p[0])+'</span><span>'+esc(p[1])+'</span></li>';}).join('')+'</ul>':'';}
+function cqNote(c){var cq=c.consequence||{};return [c.reveals?'This choice reveals: '+c.reveals:'',c.trainerNote||'',cq.trainerNote||''].filter(Boolean).join('\n\n');}
+function tsubChoice(n,c){if(!isTrainer())return '';var g=choiceGood(n,c);
+  var tag=g===true?'<span class="tg good">Expert move</span>':g===false?'<span class="tg trap">Trap</span>':'';
+  var t=[c.reveals?'Reveals: '+c.reveals:'',c.trainerNote||''].filter(Boolean).join('\n');
+  return (tag||t)?'<span class="tsub">'+tag+esc(t)+'</span>':'';}
+function tsubOpt(n,o,i){if(!isTrainer())return '';var need=(n.correct||[]).indexOf(i)>-1;
+  var t=[o.reveals?'Reveals: '+o.reveals:'',o.why?'Why: '+o.why:'',o.trainerNote||''].filter(Boolean).join('\n');
+  return '<span class="tsub"><span class="tg '+(need?'good':'trap')+'">'+(need?'Must pick':'Leave out')+'</span>'+esc(t)+'</span>';}
+
+/* visual blocks */
+var AVC=['var(--teal)','var(--coral)','var(--gold)','var(--lav)'];
+function blocksOf(n,at){return ((n&&n.blocks)||[]).filter(function(b){return (b.at||'top')===at;});}
+function initials(s){return String(s||'?').split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w.charAt(0).toUpperCase();}).join('');}
+function blockHTML(b){
+  if(b.type==='post'){var r=b.reply||{};
+    return '<figure class="blk post"><div class="b-h"><span class="b-av" style="background:'+AVC[0]+'">'+esc(initials(b.author))+'</span><span><b>'+esc(b.author||'')+'</b>'+
+      (b.handle?'<span class="b-hd">'+esc(b.handle)+'</span>':'')+(b.meta?'<span class="b-hd">'+esc(b.meta)+'</span>':'')+'</span></div>'+
+      (b.text?'<div class="b-t">'+fmt(b.text)+'</div>':'')+
+      (r.text?'<div class="b-shot"><div class="b-sl">'+esc(r.from||'Reply')+'</div><p>'+esc(r.text)+'</p>'+(r.link?'<span class="b-lk">'+esc(r.link)+'</span>':'')+'</div>':'')+
+      (b.after?'<p class="b-t">'+esc(b.after)+'</p>':'')+(b.stats?'<div class="b-st">'+esc(b.stats)+'</div>':'')+'</figure>';}
+  if(b.type==='people')
+    return '<figure class="blk people">'+(b.title?'<p class="b-cap">'+esc(b.title)+'</p>':'')+'<div class="b-pg">'+(b.people||[]).map(function(p,i){
+      return '<div class="b-pc"><span class="b-av" style="background:'+AVC[i%AVC.length]+'">'+esc(initials(p.name))+'</span><div><b>'+esc(p.name||'')+'</b>'+
+        (p.role?'<span class="b-rl">'+esc(p.role)+'</span>':'')+(p.lines?'<p>'+esc(p.lines)+'</p>':'')+'</div></div>';}).join('')+'</div></figure>';
+  if(b.type==='image'){var src=String(b.src||''),ok=/^(https:\/\/|data:image\/)/.test(src);
+    return '<figure class="blk img">'+(ok?'<img src="'+esc(src)+'" alt="'+esc(b.alt||'')+'">':'<div class="b-ph"><b>Image to come</b>'+esc(b.alt||'')+'</div>')+
+      (b.caption?'<p class="b-cap">'+esc(b.caption)+'</p>':'')+'</figure>';}
+  return '';
+}
+function blocksHTML(n,at){return blocksOf(n,at).map(blockHTML).join('');}
+function blockText(b){
+  if(b.type==='post')return [b.author?b.author+(b.meta?' ('+b.meta+')':'')+':':'',b.text,b.reply&&b.reply.text?(b.reply.from||'Reply')+': '+b.reply.text:'',b.after,b.stats].filter(Boolean).join('\n');
+  if(b.type==='people')return (b.people||[]).map(function(p){return p.name+(p.role?', '+p.role:'')+(p.lines?'. '+p.lines:'');}).join('\n');
+  if(b.type==='image')return b.caption||'';
+  return '';
+}
+/* the i panel keeps what blocks said, so a learner can reread a post while writing */
+function withBlocks(n,text){
+  return blocksOf(n,'top').map(blockText).concat([text||''],blocksOf(n,'bottom').map(blockText)).filter(Boolean).join('\n\n');
+}
+
+/* narrative */
+function remember(label,text){
+  if(!text)return;
+  for(var i=0;i<S.story.length;i++)if(S.story[i].text===text)return;
+  S.story.push({label:label||'Earlier',text:text});
+}
+function renderNarrative(n){
+  remember(n.title||n.eyebrow||'Earlier',withBlocks(n,n.text));
+  stageOut(n,blocksHTML(n,'top')+(n.text?'<div class="stext narr">'+fmt(n.text)+'</div>':'')+blocksHTML(n,'bottom')+revHTML(n.revealed)+mediaHTML(n.media)+
+    '<button class="cont" id="go">Continue &rarr;</button>',null,rvBtn(n)?'<div class="aff">'+rvBtn(n)+'</div>':'');
+  wireAff(n);
+  document.getElementById('go').addEventListener('click',function(){goTo(n.to);});
+}
+
+/* choice */
+function renderChoice(n,nodeId){
+  var dis=S.disabled[nodeId]||[];
+  var body='<div class="phead"><div class="prompt">'+fmt(n.prompt)+'</div>'+affBar(n,0)+'</div>'+
+    ctxHTML(n)+mediaHTML(n.media)+'<div class="choices">'+
+    n.choices.map(function(c,i){
+      return '<button class="choice" data-i="'+i+'"'+(dis.indexOf(i)>-1?' disabled':'')+'>'+
+        '<span class="k">'+esc(c.k||String.fromCharCode(65+i))+'</span><span><span class="lb">'+
+        esc(c.label)+'</span>'+(c.sub?'<span class="sb">'+esc(c.sub)+'</span>':'')+tsubChoice(n,c)+'</span></button>';
+    }).join('')+'</div>';
+  stageOut(n,body);wireAff(n);
+  Array.prototype.forEach.call(stageEl.querySelectorAll('.choice'),function(b){
+    b.addEventListener('click',function(){choose(n,nodeId,+b.getAttribute('data-i'));});
+  });
+}
+function choose(n,nodeId,i){
+  var logBefore=S.log.length,chipsBefore=JSON.parse(JSON.stringify(S.chips||{}));
+  var c=n.choices[i];
+  S.log.push({node:nodeId,kind:'choice',i:i,pick:c.k||String.fromCharCode(65+i),
+    label:c.label,tag:c.tag||c.label,gated:!!(n.gate&&c.correct===false)});
+  if(n.gate&&c.correct===false){
+    S.disabled[nodeId]=(S.disabled[nodeId]||[]).concat([i]);
+    renderChoice(n,nodeId);
+    var p=stageEl.querySelector('.choices');
+    p.parentNode.insertBefore(el('<div class="lesson"><b>Not yet</b>'+fmt(c.lesson||c.note||'')+'</div>'),p);
+    return;
+  }
+  if(typeof n.step==='number'&&c.chip)S.chips[n.step]=c.chip;
+  var cq=c.consequence;
+  if(!cq)return goTo(c.to||n.to);
+  S.inCq={node:nodeId,log:logBefore,chips:chipsBefore};navState();
+  remember(cq.title||'What happened',withBlocks(cq,cq.text));
+  stageOut({scene:cq.scene||n.scene,sceneImg:cq.sceneImg||(cq.scene?'':n.sceneImg),title:cq.title,eyebrow:cq.eyebrow,trainerNote:cqNote(c)},
+    blocksHTML(cq,'top')+'<div class="stext">'+fmt(cq.text)+'</div>'+blocksHTML(cq,'bottom')+
+    (cq.lesson?'<div class="lesson'+(cq.good?' good':'')+'"><b>'+(cq.good?'Why this worked':'What this cost you')+'</b>'+fmt(cq.lesson)+'</div>':'')+revHTML(cq.revealed)+
+    '<button class="cont" id="go">Continue &rarr;</button>',null,rvBtn(cq)?'<div class="aff">'+rvBtn(cq)+'</div>':'');
+  wireAff(cq);
+  document.getElementById('go').addEventListener('click',function(){goTo(c.to||n.to);});
+}
+
+/* multi-select, rules-based */
+function renderMulti(n,nodeId){
+  var body='<div class="phead"><div class="prompt">'+fmt(n.prompt)+'</div>'+affBar(n,0)+'</div>'+
+    ctxHTML(n)+mediaHTML(n.media)+
+    '<div id="opts">'+n.options.map(function(o,i){
+      return '<label class="opt"><input type="checkbox" value="'+i+'"><span>'+esc(o.label)+
+        (o.sub?'<span class="sb">'+esc(o.sub)+'</span>':'')+tsubOpt(n,o,i)+'</span></label>';}).join('')+'</div>'+
+    '<div id="subrow"><button class="primary" id="sub">Lock in my picks</button><span class="once">One try - then you see why for each.</span></div><div id="fb"></div>';
+  stageOut(n,body);wireAff(n);
+  Array.prototype.forEach.call(stageEl.querySelectorAll('.opt input'),function(cb){
+    cb.addEventListener('change',function(){cb.parentNode.classList.toggle('sel',cb.checked);});
+  });
+  document.getElementById('sub').addEventListener('click',function(){
+    var picked=[];Array.prototype.forEach.call(stageEl.querySelectorAll('.opt input'),function(cb){
+      if(cb.checked)picked.push(+cb.value);});
+    var need=n.correct||[],hit=0,extra=0;
+    picked.forEach(function(i){need.indexOf(i)>-1?hit++:extra++;});
+    var ok=hit===need.length&&extra===0;
+    var miss=need.filter(function(i){return picked.indexOf(i)<0;})
+      .map(function(i){return n.options[i].label;});
+    S.log.push({node:nodeId,kind:'multi',sel:picked.slice(),pick:picked.join('+'),score:hit+'/'+need.length,
+      missed:miss.slice(),extras:extra});
+    var fb=document.getElementById('fb');
+    /* name what was missed and what was picked that does not belong; an option's optional 'why' explains it */
+    var withWhy=function(i){var o=n.options[i];return o.label+(o.why?' - '+o.why:'');};
+    var missW=need.filter(function(i){return picked.indexOf(i)<0;}).map(withWhy);
+    var extraW=picked.filter(function(i){return need.indexOf(i)<0;}).map(withWhy);
+    var head=ok?'Complete':missW.length?'Partial - '+hit+' of '+need.length:
+      'All '+need.length+' that matter - plus '+extra+' that do'+(extra===1?'es':'')+' not';
+    var body=ok?(n.successNote||'Every one that mattered, and nothing that did not.'):
+      [missW.length?(n.missNote||'Still missing: ')+missW.join('; '):'',
+       extraW.length?(n.extraNote||(extraW.length===1?'This one does not belong: ':'These do not belong: '))+extraW.join('; '):''
+      ].filter(Boolean).join('\n\n');
+    /* when the author wrote a 'why' on any option, show every option with what the learner did and why */
+    var hasWhy=n.options.some(function(o){return !!o.why;});
+    var MB={hit:'You picked it - it matters',miss:'You missed this one - it matters',wrong:'You picked it - it does not belong',skip:'Rightly left out'};
+    var breakdown=hasWhy?'<ul class="mb">'+n.options.map(function(o,i){
+        var isNeed=need.indexOf(i)>-1,isPick=picked.indexOf(i)>-1,st=isNeed?(isPick?'hit':'miss'):(isPick?'wrong':'skip');
+        return '<li class="'+st+'"><div class="mbh"><span class="mbt">'+MB[st]+'</span><span>'+esc(o.label)+'</span></div>'+
+          (o.why?'<p class="why">'+esc(o.why)+'</p>':'')+'</li>';}).join('')+'</ul>':'';
+    if(hasWhy&&!ok)body=missW.length&&extraW.length?'You missed some that matter and picked some that do not. Each one is below, with why.':
+      missW.length?'You missed '+(missW.length===1?'one that matters':missW.length+' that matter')+'. Each one is below, with why.':
+      'You picked '+(extraW.length===1?'one that does not belong':extraW.length+' that do not belong')+'. Each one is below, with why.';
+    fb.innerHTML='<div class="lesson'+(ok?' good':'')+'" style="margin-top:16px"><b>'+esc(head)+'</b>'+esc(body)+'</div>'+breakdown+revHTML(n.revealed)+
+      '<p class="once" style="display:block;margin:14px 0 0">Your picks are locked in. Read why above, then carry on.</p>'+
+      '<button class="cont" id="go">Continue &rarr;</button>';
+    var sr=document.getElementById('subrow');if(sr)sr.parentNode.removeChild(sr);
+    Array.prototype.forEach.call(stageEl.querySelectorAll('.opt input'),function(cb){cb.disabled=true;});
+    document.getElementById('go').addEventListener('click',function(){goTo(n.to);});
+    try{fb.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'});}catch(x){}
+  });
+}
+
+/* free text, rubric-graded */
+function evaluateAnswer(text,criteria){
+  var t=(' '+String(text).toLowerCase()+' ').replace(/[^a-z0-9\s]/g,' ');
+  var met=criteria.map(function(c){
+    return (c.keywords||[]).some(function(k){return t.indexOf(' '+k.toLowerCase()+' ')>-1||t.indexOf(k.toLowerCase())>-1;});
+  });
+  return {met:met,score:met.filter(Boolean).length};
+}
+function coachList(n,met){
+  return n.criteria.filter(function(c,i){return !met[i];})
+    .map(function(c){return c.coach||c.hint||c.label;});
+}
+function joinCoach(a){
+  if(a.length===1)return a[0];
+  return a.slice(0,-1).join('; ')+'; and '+a[a.length-1];
+}
+/* redFlags: a talking point for the facilitator. Shown inside the folded rubric (Rubric button, trainer view), never graded. */
+function redFlagsOf(n){
+  var r=n.redFlags;if(!r)return null;
+  if(Array.isArray(r))r={phrases:r};
+  return {rule:r.rule||'',phrases:r.phrases||[]};
+}
+function redLineHTML(n){
+  var r=redFlagsOf(n);if(!r||(!r.rule&&!r.phrases.length))return '';
+  return '<div class="redline"><b>Red line - for discussion, not graded</b>'+esc(r.rule)+
+    (r.phrases.length?'<div>'+r.phrases.map(function(p){return '<span class="rlp">'+esc(p)+'</span>';}).join('')+'</div>':'')+'</div>';
+}
+function maxTries(n){var m=parseInt(n.tries||DATA.tries||3,10);return m>0?m:3;}
+/* v0.6: 'where you are' recap above the written answer. Fixed story lines from the scenario, with slots
+   filled from the learner's own log: {did:<choiceNode>} and {picks:<multiNode>}. It repeats only what the learner has
+   already seen, so it takes the memory load off without doing the thinking. */
+var DEFAULT_HELPER="Write it your way - full sentences, bullets, or the notes you'd give your AI assistant. Voice typing works too.";
+function lastLog(id,kind){var x=null;S.log.forEach(function(l){if(l.node===id&&l.kind===kind&&!l.gated)x=l;});return x;}
+function recapSlot(rc,kind,id){var s=byId(S.sc),n=(s.nodes||{})[id]||{};
+  if(kind==='did'){var l=lastLog(id,'choice');if(!l)return {t:'(your choice shows here)'};var m=(rc.did||{})[id]||[];
+    return {t:m[l.i]||(n.choices&&n.choices[l.i]?n.choices[l.i].label:''),you:1};}
+  if(kind==='picks'){var lm=lastLog(id,'multi');if(!lm||!(lm.sel||[]).length)return {t:lm?'(nothing picked)':'(your picks show here)'};var sh=(rc.short||{})[id]||[];
+    return {list:lm.sel.map(function(i){return sh[i]||(n.options&&n.options[i]?n.options[i].label:'');})};}
+  return {t:''};}
+function recapHTML(n){var rc=n.recap;if(!rc||!(rc.lines||[]).length)return '';
+  var items=rc.lines.map(function(line,li){var list=null,you=0;
+    var txt=String(line).replace(/\{(did|picks):([A-Za-z0-9_-]+)\}/g,function(_,k,id){var r=recapSlot(rc,k,id);if(r.list){list=r.list;return '';}if(r.you)you=1;return '\u0001'+r.t+'\u0002';});
+    var h=inl(txt).replace(/\u0001/g,'<span class="you">').replace(/\u0002/g,'</span>');
+    if(list)h+='<ul>'+list.map(function(x){return '<li class="you">'+esc(x)+'</li>';}).join('')+'</ul>';
+    return '<li'+(li===rc.lines.length-1&&rc.lastIsNow!==false?' class="now"':'')+'>'+h+'</li>';}).join('');
+  return '<details class="recap" open><summary>'+esc(rc.title||'In short: where you are')+'</summary><ol>'+items+'</ol></details>';}
+function renderEvaluate(n,nodeId){
+  /* v0.5: the Rubric button is trainer-only, and the rubric starts folded so the trainer chooses when to reveal it.
+     showRubric:true (a rubric-teaching scenario) shows it to everyone, open. */
+  var rubBtn=isTrainer()||n.showRubric===true,expand=n.showRubric===true;
+  var tapTxt=rubBtn?' - tap Rubric to show them':'';
+  var tries=S.tries[nodeId]||0,max=maxTries(n);
+  S.drafts=S.drafts||{};
+  var ask=n.speaker
+    ? '<div class="vpq"><b>'+esc(n.speaker)+'</b>&ldquo;'+fmt(n.question||n.prompt)+'&rdquo;</div>'
+    : '<div class="prompt">'+fmt(n.question||n.prompt)+'</div>';
+  var head=n.speaker
+    ? '<div class="phead"><span style="flex:1"></span>'+affBar(n,rubBtn?n.criteria.length:0)+'</div>'+ask
+    : '<div class="phead">'+ask+affBar(n,rubBtn?n.criteria.length:0)+'</div>';
+  var body=head+ctxHTML(n)+recapHTML(n)+mediaHTML(n.media)+
+    (n.helper===''?'':'<p class="helper">'+esc(n.helper||DEFAULT_HELPER)+'</p>')+
+    '<textarea id="ans" placeholder="'+esc(n.placeholder||'Write your answer. Two or three sentences is enough.')+'">'+esc(S.drafts[nodeId]||'')+'</textarea>'+
+    '<div class="rubwrap"><div class="rlab" id="rlab">'+(rubBtn?n.criteria.length+' criteria'+tapTxt:'Graded against '+n.criteria.length+' criteria')+'</div>'+
+    '<div class="rubric'+(expand?'':' folded')+'" id="rub">'+n.criteria.map(function(c){
+      return '<div class="crit"><span class="mk"></span><span>'+esc(c.label)+'</span></div>';}).join('')+redLineHTML(n)+'</div></div>'+
+    '<div class="linkrow"><button class="primary" id="sub" style="margin-top:0">Submit for grading'+(max>1?' (attempt '+(tries+1)+' of '+max+')':'')+'</button>'+
+    (n.model&&isTrainer()?'<button class="linkbtn" id="modelBtn">Show me a model answer</button>':'')+'</div>'+
+    '<div id="fb"></div>';
+  stageOut({scene:n.scene,sceneImg:n.sceneImg,eyebrow:n.eyebrow,title:n.title,trainerNote:n.trainerNote},body);
+  wireAff(n);
+  if(expand){var eb=document.getElementById('eBtn');if(eb)eb.classList.add('on');}
+  if(tries)document.getElementById('rlab').textContent=
+    'Attempt '+(tries+1)+' of '+max+' - '+n.criteria.length+' criteria'+(rubBtn?', tap Rubric to show them':'');
+
+  var mb=document.getElementById('modelBtn');
+  if(mb)mb.addEventListener('click',function(){
+    S.usedModel=S.usedModel||{};S.usedModel[nodeId]=1;document.getElementById('ans').value=n.model;
+    document.getElementById('fb').innerHTML='<div class="aibox fade"><div class="alab">Model answer loaded</div>'+
+      '<div class="aifb">'+(n.modelExplain?fmt(oldBold(n.modelExplain)):'This covers every rubric criterion. Edit it or submit it as it stands to see the grade.')+'</div></div>';
+    document.getElementById('ans').focus();
+  });
+
+  document.getElementById('sub').addEventListener('click',function(){
+    var txt=document.getElementById('ans').value.trim();
+    if(txt.length<12){document.getElementById('fb').innerHTML=
+      '<div class="aibox fade"><div class="alab" style="color:var(--coral)">Write a reply first</div>'+
+      '<div class="aifb">Give it a real answer, even one sentence, and it will be graded against the rubric.</div></div>';return;}
+    S.tries[nodeId]=(S.tries[nodeId]||0)+1;S.drafts[nodeId]=txt;
+    document.getElementById('sub').disabled=true;
+    document.getElementById('fb').innerHTML=
+      '<div class="aibox fade"><div class="alab"><span class="spin"></span>Evaluating your answer</div></div>';
+    var d=REDUCE?0:GRADE_DELAY;
+    if(d)setTimeout(function(){revealGrade(n,nodeId,txt);},d);
+    else revealGrade(n,nodeId,txt);
+  });
+}
+function revealGrade(n,nodeId,txt){
+  var res=evaluateAnswer(txt,n.criteria),total=n.criteria.length;
+  var crits=stageEl.querySelectorAll('.crit');
+  var anim=!REDUCE&&GRADE_DELAY>0;
+  res.met.forEach(function(m,i){
+    if(!m)return;
+    if(!anim){crits[i].classList.add('met');return;}
+    crits[i].style.opacity='.35';
+    setTimeout(function(){crits[i].classList.add('met');crits[i].style.opacity='';},130*i+120);
+  });
+  var pass=res.score>=(n.pass||total);
+  var tries=S.tries[nodeId],left=Math.max(0,maxTries(n)-tries),miss=total-res.score;
+  if(typeof n.step==='number')S.chips[n.step]=res.score+'/'+total;
+  document.getElementById('rlab').textContent=
+    res.score+' of '+total+' criteria met'+((isTrainer()||n.showRubric===true)?' - tap Rubric to see which':'');
+
+  var fb;
+  if(pass){fb=n.passNote||'Every criterion covered.';}
+  else{
+    fb='<b>You met '+res.score+' of '+total+' rubric points - '+miss+' missed.</b> '+
+      (n.coachLead||'To make this land, ')+joinCoach(coachList(n,res.met))+'.'+
+      '<span class="tleft">'+(left?'You have '+left+' more attempt'+(left>1?'s':'')+'. Improve it and grade it again, or keep this one and continue - your last graded answer is the one that counts.':
+        'That was your last attempt, so this answer is the one that counts.')+'</span>';
+  }
+  var box=document.getElementById('fb').querySelector('.aibox');
+  box.innerHTML='<div class="alab"><span class="scorepill'+(pass?' full':'')+'">'+res.score+' / '+total+'</span>'+
+    'Rubric evaluation</div><div class="aifb">'+fb+'</div>'+((pass||!left)?revHTML(n.revealed):'')+
+    '<div class="linkrow">'+
+    (pass?'<button class="primary" id="go" style="margin-top:0">See how it lands</button>':
+     left?'<button class="primary" id="retry" style="margin-top:0">Improve my answer</button><button class="linkbtn" id="go">Keep this answer and continue</button>':
+     '<button class="primary" id="go" style="margin-top:0">Continue</button>')+'</div>';
+
+  if(!S.log.some(function(l){return l.node===nodeId&&l.kind==='written';}))
+    S.log.push({node:nodeId,kind:'written',pick:'written',score:res.score+'/'+total,
+      missed:coachShort(n,res.met),answer:txt,met:res.met.slice(),tries:tries});
+  else S.log.forEach(function(l){if(l.node===nodeId&&l.kind==='written'){
+      l.score=res.score+'/'+total;l.missed=coachShort(n,res.met);l.answer=txt;l.tries=tries;l.met=res.met.slice();}});
+
+  var sb=document.getElementById('sub');if(sb)sb.style.display='none';
+  var g=document.getElementById('go');
+  if(g)g.addEventListener('click',function(){goTo(pass?(n.toPass||n.to):(n.toFail||n.to));});
+  var r=document.getElementById('retry');
+  if(r)r.addEventListener('click',function(){renderEvaluate(n,nodeId);});
+}
+function coachShort(n,met){
+  return n.criteria.filter(function(c,i){return !met[i];}).map(function(c){return c.hint||c.label;});
+}
+
+/* ending */
+/* v0.7.5: an ending with 'next' shows only its own consequences and a Next button. The ending reached first is the
+   outcome (S.outcome): the result code, path, report and send box all report it. The send box, card and path sit on
+   the last ending - the first one with no 'next'. */
+function showEndStep(key,e){if(!S.outcome)S.outcome=key;S.ending=e;S.node=null;renderSteps();
+  remember(e.title||'How it went',withBlocks(e,e.verdict));
+  stageOut(e,ctxHTML(e)+(e.moral?'<p class="moral">'+inl(e.moral)+'</p>':'')+
+    blocksHTML(e,'top')+'<div class="stext">'+fmt(e.verdict||'')+'</div>'+blocksHTML(e,'bottom')+revHTML(e.revealed)+mediaHTML(e.media)+
+    '<button class="cont" id="go">Next &rarr;</button>',null,affBar(e,0));
+  wireAff(e);document.getElementById('go').addEventListener('click',function(){goTo(e.next);});}
+function outcomeOf(key){var s=byId(S.sc)||{},k=S.outcome&&(s.endings||{})[S.outcome]?S.outcome:key;return {key:k,e:(s.endings||{})[k]};}
+function showEnding(key,e,back){
+  if(e.next&&!back)return showEndStep(key,e);
+  S.ending=e;S.node=null;renderSteps();
+  S.kept=keepDone(key);var oc=outcomeOf(key);
+  var rev=(e.revealed||[]).map(function(p){
+    return '<li><span>'+esc(p[0])+'</span><span>'+esc(p[1])+'</span></li>';}).join('');
+  stageOut(e,
+    (back?'<p class="backnote">Welcome back. This is your result from '+esc(back)+', kept on this device. To play from the start, tap Run it again at the bottom.</p>':'')+
+    ctxHTML(e)+
+    (e.moral?'<p class="moral">'+inl(e.moral)+'</p>':'')+
+    blocksHTML(e,'top')+'<div class="stext">'+fmt(e.verdict||'')+'</div>'+blocksHTML(e,'bottom')+
+    (rev?'<ul class="revealed">'+rev+'</ul>':'')+
+    mediaHTML(e.media)+
+    '<details class="pathbox"><summary>See your path - every decision and what it led to</summary>'+pathHTML(oc.key,oc.e)+'</details>'+
+    cardHTML()+sendHTML()+
+    '<button class="ghost" id="again" style="margin-left:0">Run it again</button>',null,affBar(e,0));
+  wireAff(e);wireSend(oc.key,oc.e);
+  document.getElementById('again').addEventListener('click',function(){start(S.sc,true);});
+}
+function list(a){
+  if(!a||!a.length)return '';
+  return a.length===1?a[0]:a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+}
+function sessionSummary(endKey,e){
+  var s=byId(S.sc),L=[];
+  L.push(s.title+(s.kicker?' - '+s.kicker:''));
+  if(anchorOf(s))L.push('Anchor: '+anchorOf(s)+(s.behaviour?' - '+s.behaviour:''));
+  if(pillarOf(s))L.push('Pillar: '+pillarOf(s));
+  var retries=S.log.filter(function(l){return l.gated;}).length;
+  S.log.filter(function(l){return !l.gated;}).forEach(function(l){
+    if(l.kind==='choice')L.push('Chose: '+l.label);
+    if(l.kind==='multi')L.push('Gap check: '+l.score+' of the must-haves'+
+      (l.missed&&l.missed.length?', missed '+list(l.missed):'')+
+      (l.extras?' (and '+l.extras+' that did not matter)':''));
+    if(l.kind==='written')L.push('Written answer: '+l.score+' rubric criteria'+
+      (l.missed&&l.missed.length?', short on '+list(l.missed):' - full marks'));
+  });
+  if(retries)L.push('Corrected course after '+retries+' wrong turn'+(retries>1?'s':''));
+  var rvN=0;Object.keys(S.rv||{}).forEach(function(k){rvN+=S.rv[k];});if(rvN)L.push('Opened Rearview '+rvN+' time'+(rvN>1?'s':''));
+  L.push('Ending: '+((e&&e.title)||endKey));
+  var picks=S.log.map(function(l){return l.pick+(l.score?'('+l.score+')':'');}).join('>');
+  L.push('PUP|'+s.id+'|'+(anchorOf(s)||'-')+'|'+picks+'|'+endKey);
+  return L.join('\n');
+}
+
+/* ---------------------------- theme ---------------------------- */
+(function(){
+  var root=document.documentElement,saved=null;
+  try{saved=localStorage.getItem('pup-theme');}catch(e){}
+  if(saved==='light')root.setAttribute('data-theme','light');
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var light=root.getAttribute('data-theme')==='light';
+    if(light)root.removeAttribute('data-theme');else root.setAttribute('data-theme','light');
+    try{localStorage.setItem('pup-theme',light?'dark':'light');}catch(e){}
+  });
+})();
+
+/* ---------------------------- v0.3: send to trainer ---------------------------- */
+function b64(s){try{return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}catch(x){return '';}}
+function resultObj(endKey,name){var s=byId(S.sc);
+  return {v:2,s:s.id,t:s.title,n:name||'',at:new Date().toISOString(),end:endKey,r:S.seed,rv:(S.rv&&Object.keys(S.rv).length)?S.rv:undefined,
+    log:S.log.map(function(l){
+      if(l.kind==='choice')return {k:'c',n:l.node,i:l.i,g:l.gated?1:0};
+      if(l.kind==='multi')return {k:'m',n:l.node,sel:l.sel||[]};
+      if(l.kind==='written')return {k:'w',n:l.node,met:(l.met||[]).map(function(x){return x?1:0;}),tr:l.tries||1,
+        mu:(S.usedModel&&S.usedModel[l.node])?1:0,a:l.answer||''};
+      return null;}).filter(Boolean)};}
+function resultCode(endKey,name){return 'PUP2:'+b64(JSON.stringify(resultObj(endKey,name)));}
+function savedName(){try{return localStorage.getItem('pup-name')||'';}catch(x){return '';}}
+function sendEmail(){var to=DATA.sendTo||{};return String(to.email||'').trim()||DEFAULT_EMAIL;}
+function sendHTML(){
+  return '<div class="send"><h3>Send your result to your trainer</h3>'+
+    '<p>Your trainer sees your choices and what you wrote. In class, answers are shown without names.</p>'+
+    '<p class="keep'+(S.kept?' ok':'')+'"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span>'+(S.kept?'Your result is kept on this device only, and nothing is sent until you send it. If this page closes, open the same link again on this device to come back here.':'Keep this page open. Refreshing or closing it loses your result - send it or save your report first.')+'</span></p>'+
+    '<label for="lname">Your name</label><div class="namerow"><input id="lname" autocomplete="given-name" value="'+esc(savedName()).replace(/"/g,'&quot;')+'">'+
+    '<button class="sbtn alt" id="sendCopy">Copy result</button>'+
+    '<button class="sbtn alt" id="saveRep">Save my report</button></div>'+
+    '<p class="sm" id="consent">By sending this, you agree that Gaurav Joshi sees your name, choices and written answers to give you feedback. Your name is optional.</p>'+
+    '<div class="row"><a class="sbtn" id="sendGmail" href="#" target="_blank" rel="noopener">Send with Gmail</a>'+
+    '<a class="sbtn alt" id="sendOutlook" href="#" target="_blank" rel="noopener">Send with Outlook</a>'+
+    '<a class="sbtn alt" id="sendMail" href="#">Mail app</a></div>'+
+    '<p class="sm" style="margin-top:8px">Email goes to '+esc(sendEmail())+'. Gmail and Outlook open in your browser with the email written for you; your result is copied as well, so if the email comes up empty, paste it in. Nothing works? Tap Copy result and send it however you like.</p>'+
+    '<p class="sm">The report has your path as a diagram, what each choice led to, and why.</p></div>';}
+function sendText(endKey,e,name){var c=cardCode(endKey,name);
+  return sessionSummary(endKey,e)+'\n\nResult code for your trainer:\n'+resultCode(endKey,name)+(c?'\n\nYour persona card code:\n'+c:'');}
+/* ---------------------------- v0.5: persona card ----------------------------
+   Indicative bands from this run, for the public card page. The card code carries the scenario, the anchor number,
+   the bands and the learner's name (they can switch it off on the card page) - never their choices or written answers. */
+var CARD_URL='https://gsj24983.github.io/swanubhava-play/card.html';
+var ANCHOR_NO={'acts with integrity under pressure':1,"embodies a learner's mindset":2,'strives for clarity and outcomes':3,
+ 'builds trust and psychological safety':4,'stays present and grounded under ambiguity':5,'listens beyond the ask to uncover the need':6,
+ 'challenges assumptions, reframes and holds a point of view':7,'converts insight into owned outcomes':8};
+function bandOf(f){return f==null?null:f>=0.85?4:f>=0.6?3:f>=0.35?2:1;}
+function cardData(){var s=byId(S.sc),no=ANCHOR_NO[String(anchorOf(s)).trim().toLowerCase()];if(!no)return null;
+  var nodes=s.nodes||{},first={},dec=[],notc=[],say=[];
+  S.log.forEach(function(l){if(l.kind==='choice'&&!(l.node in first))first[l.node]=l;});
+  Object.keys(first).forEach(function(k){var n=nodes[k],c=n&&n.choices&&n.choices[first[k].i];if(!c)return;var g=choiceGood(n,c);if(g!==null)dec.push(g?1:0);});
+  S.log.forEach(function(l){var n=nodes[l.node];if(!n)return;
+    if(l.kind==='multi'){var need=n.correct||[],sel=l.sel||[],hit=0,ex=0;sel.forEach(function(i){need.indexOf(i)>-1?hit++:ex++;});
+      if(need.length)notc.push(Math.max(0,Math.min(1,(hit-ex)/need.length)));}
+    if(l.kind==='written'){var m=l.met||[];if(m.length)say.push(m.filter(Boolean).length/m.length);}});
+  var avg=function(a){return a.length?a.reduce(function(x,y){return x+y;},0)/a.length:null;};
+  var fn=avg(notc),fd=avg(dec),fw=avg(say),all=[fn,fd,fw].filter(function(x){return x!=null;});
+  if(!all.length)return null;
+  return {v:1,s:s.id,t:s.title,a:no,b:[bandOf(fn),bandOf(fd),bandOf(fw)],o:bandOf(avg(all)),r:S.seed||0,d:new Date().toISOString().slice(0,10)};}
+function cardCode(endKey,name){var c=cardData();if(!c)return '';c.n=name||'';return 'CARD1:'+b64(JSON.stringify(c));}
+function cardUrl(name){var c=cardCode(null,name);return c?(DATA.cardUrl||CARD_URL)+'#c='+c.slice(6):'';}
+function cardHTML(){if(!cardData())return '';
+  return '<div class="send pcard"><h3>Make your persona card</h3>'+
+    '<p>See which Swanubhava&trade; persona this run brought out, and share the card if you like. It shows your name, the scenario and indicative bands - never your answers. You can take your name off on the card page.</p>'+
+    '<p class="keep'+(S.kept?' ok':'')+'"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span>'+(S.kept?'If this page closes, open the same link again on this device - your result will be here.':'Refreshing or closing this page loses your result. Make your card and send your result before you leave.')+'</span></p>'+
+    '<div class="row"><a class="sbtn" id="cardGo" href="#" target="_blank" rel="noopener">Make my persona card</a></div>'+
+    '<div class="callout"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>'+
+    '<span>Want the full read of your decisions? <b>Send your result to your trainer below</b> for your personal Swanubhava Revelation.</span><span class="arr" aria-hidden="true">&darr;</span></div></div>';}
+function copyText(t,done){var fb=function(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');}catch(x){}document.body.removeChild(ta);done();};
+  try{if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,fb);else fb();}catch(x){fb();}}
+function wireSend(endKey,e){var inp=document.getElementById('lname');if(!inp)return;
+  function upd(){var nm=inp.value.trim();try{localStorage.setItem('pup-name',nm);}catch(x){}
+    var t=sendText(endKey,e,nm);
+    /* v0.5: mailto needs a mail app set as the default, and on many laptops there is none (the browser then asks
+       which app to open, and a browser opens blank). Gmail and Outlook on the web need only a browser. */
+    var to=encodeURIComponent(sendEmail()),su=encodeURIComponent('Puppeteer result - '+byId(S.sc).title+(nm?' - '+nm:'')),bo=encodeURIComponent(t);
+    document.getElementById('sendGmail').href='https://mail.google.com/mail/?view=cm&fs=1&to='+to+'&su='+su+'&body='+bo;
+    document.getElementById('sendOutlook').href='https://outlook.office.com/mail/deeplink/compose?to='+to+'&subject='+su+'&body='+bo;
+    document.getElementById('sendMail').href='mailto:'+to+'?subject='+su+'&body='+bo;
+    var cg=document.getElementById('cardGo');if(cg)cg.href=cardUrl(nm);}
+  inp.addEventListener('input',upd);upd();
+  /* every send also copies the result, so a mail page that drops a long body is one paste away */
+  ['sendGmail','sendOutlook','sendMail','sendCopy','saveRep'].forEach(function(id){var x=document.getElementById(id);if(x)x.addEventListener('click',function(){S.sent=1;});});
+  ['sendGmail','sendOutlook','sendMail'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){
+    copyText(sendText(endKey,e,inp.value.trim()),function(){var c=document.getElementById('sendCopy');if(c)c.textContent='Copied too';});});});
+  document.getElementById('sendCopy').addEventListener('click',function(){var b=this;
+    copyText(sendText(endKey,e,inp.value.trim()),function(){b.textContent='Copied';});});
+  document.getElementById('saveRep').addEventListener('click',function(){var b=this;
+    try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([reportHTML(endKey,e,inp.value.trim())],{type:'text/html'}));
+      a.download='my-report-'+byId(S.sc).id+'.html';document.body.appendChild(a);a.click();document.body.removeChild(a);b.textContent='Saved';}
+    catch(x){b.textContent='Could not save here';}});}
+/* v0.3: your path - every decision, what you picked, what it led to */
+var PATHCSS='.pth{--pg:var(--teal);--pb:#E4613F;display:flex;flex-direction:column;align-items:stretch;gap:0;margin:6px 0 4px}'+
+ '.pth .pn{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface)}'+
+ '.pth .pk{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:650}'+
+ '.pth .pq{font-size:14px;margin:3px 0 8px;color:var(--ink)}'+
+ '.pth .po{display:flex;flex-wrap:wrap;gap:6px}'+
+ '.pth .pc{font-size:12.5px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mute);background:transparent}'+
+ '.pth .pc.on{color:#fff;font-weight:650;border-color:transparent;background:#6B6F8A}'+
+ '.pth .pc.on.good{background:var(--pg)}.pth .pc.on.trap{background:var(--pb)}'+
+ '.pth .pc.tried{text-decoration:line-through;border-style:dashed}'+
+ '.pth .pc.miss{border:1.5px dashed var(--pg);color:var(--ink)}'+
+ '.pth .pc.hit{background:var(--pg);color:#fff;border-color:transparent}.pth .pc.extra{background:var(--pb);color:#fff;border-color:transparent}'+
+ '.pth .pa{width:2px;height:18px;background:var(--line);margin:0 auto}'+
+ '.pth .pcq{border-left:4px solid #6B6F8A;border-radius:6px;padding:8px 12px;background:var(--deep);font-size:13.5px;color:var(--body)}'+
+ '.pth .pcq.good{border-left-color:var(--pg)}.pth .pcq.trap{border-left-color:var(--pb)}'+
+ '.pth .pcq b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:2px}'+
+ '.pth .pend{border:2px solid var(--ink);border-radius:10px;padding:10px 12px;text-align:center;font-weight:650;color:var(--ink)}'+
+ '.pth .pend i{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px}'+
+ '.pth .lg{font-size:12px;color:var(--mute);margin:0 0 8px}'+
+ '.pathbox{max-width:760px;margin-top:24px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--surface)}'+
+ '.pathbox summary{cursor:pointer;font-weight:650}.pathbox[open] summary{margin-bottom:10px}'+
+ '.scene.img{background:var(--deep)}.scene img{display:block;width:100%;height:100%;object-fit:cover}';
+document.head.insertAdjacentHTML('beforeend','<style>'+PATHCSS+'</style>');
+function cut(t,n){t=String(t||'').replace(/\s+/g,' ').trim();if(t.length<=n)return t;var c=t.slice(0,n),i=c.lastIndexOf('. ');
+  return i>60?c.slice(0,i+1):c.replace(/\s\S*$/,'')+' ...';}
+function stepLabel(s,n,i){var l=typeof n.step==='number'&&s.steps?s.steps[n.step]:'';return l||('Step '+(i+1));}
+/* group the log by node, in the order the learner met them; gated wrong picks become 'tried first' */
+function pathGroups(){var s=byId(S.sc),g=[],at={};
+  S.log.forEach(function(l){var k=l.node+'|'+l.kind;if(!(k in at)){at[k]=g.length;g.push({node:l.node,kind:l.kind,n:(s.nodes||{})[l.node]||{},tried:[],l:null});}
+    var x=g[at[k]];if(l.gated)x.tried.push(l.i);else x.l=l;});
+  return g.filter(function(x){return x.l;});}
+function goodIdx(n){var r=-1;(n.choices||[]).forEach(function(c,i){if(r<0&&choiceGood(n,c)===true)r=i;});return r;}
+function pathHTML(endKey,e){var s=byId(S.sc),out=[];
+  pathGroups().forEach(function(x,gi){var n=x.n,l=x.l,head='<div class="pk">'+esc(stepLabel(s,n,gi))+'</div>';
+    if(x.kind==='choice'){var c=n.choices[l.i]||{},g=choiceGood(n,c),cq=c.consequence||{};
+      out.push('<div class="pn">'+head+'<div class="pq">'+esc(cut(plainTxt(n.prompt),140))+'</div><div class="po">'+
+        n.choices.map(function(o,i){var k=esc(o.k||String.fromCharCode(65+i)),t=esc(o.tag||o.chip||cut(o.label,40));
+          if(i===l.i)return '<span class="pc on '+(g===true?'good':g===false?'trap':'')+'">'+k+' · '+t+'</span>';
+          if(x.tried.indexOf(i)>-1)return '<span class="pc tried">'+k+' · '+t+'</span>';
+          return '<span class="pc">'+k+' · '+t+'</span>';}).join('')+'</div></div>');
+      if(cq.text){out.push('<div class="pa"></div><div class="pcq '+(cq.good?'good':g===false?'trap':'')+'"><b>'+esc(cq.title||'What happened')+'</b>'+esc(cut(plainTxt(cq.text),170))+'</div>');}}
+    if(x.kind==='multi'){var need=n.correct||[],sel=l.sel||[];
+      out.push('<div class="pn">'+head+'<div class="pq">You noticed '+esc(l.score)+' of what mattered</div><div class="po">'+
+        (n.options||[]).map(function(o,i){var p=sel.indexOf(i)>-1,m=need.indexOf(i)>-1,t=esc(cut(o.label,46));
+          if(p&&m)return '<span class="pc hit">&#10003; '+t+'</span>';if(p)return '<span class="pc extra">&#10007; '+t+'</span>';
+          if(m)return '<span class="pc miss">missed: '+t+'</span>';return '';}).join('')+'</div></div>');}
+    if(x.kind==='written'){var met=l.met||[];
+      out.push('<div class="pn">'+head+'<div class="pq">Your note met '+esc(l.score)+' of what a strong answer needs</div><div class="po">'+
+        (n.criteria||[]).map(function(c,i){return '<span class="pc '+(met[i]?'hit':'miss')+'">'+(met[i]?'&#10003; ':'')+esc(c.hint||cut(c.label,40))+'</span>';}).join('')+'</div></div>');}
+    out.push('<div class="pa"></div>');});
+  out.push('<div class="pend">'+esc((e&&e.title)||endKey)+(e&&e.moral?'<i>'+esc(e.moral)+'</i>':'')+'</div>');
+  return '<div class="pth"><p class="lg">Filled = what you picked (green worked, red cost you). Dashed = what you missed. Struck through = what you tried first.</p>'+out.join('')+'</div>';}
+function reportHTML(endKey,e,name){var s=byId(S.sc),sec=[];
+  pathGroups().forEach(function(x,gi){var n=x.n,l=x.l,h='<h3>'+esc(stepLabel(s,n,gi))+'</h3>';
+    if(x.kind==='choice'){var c=n.choices[l.i]||{},cq=c.consequence||{},g=choiceGood(n,c),gi2=goodIdx(n);
+      sec.push(h+(n.prompt?'<div class="sit">'+fmt(n.prompt)+'</div>':'')+
+        (x.tried.length?'<p><b>You first tried:</b> '+esc(x.tried.map(function(i){return n.choices[i].label;}).join('; '))+'</p>':'')+
+        '<p><b>You chose:</b> '+esc(c.label)+'</p>'+
+        (cq.text?'<div class="cq '+(cq.good?'good':g===false?'trap':'')+'"><b>What happened</b><div class="tx">'+fmt(cq.text)+'</div>'+
+          (cq.lesson?'<b>'+(cq.good?'Why this worked':'What this cost you')+'</b><div class="tx">'+fmt(cq.lesson)+'</div>':'')+'</div>':'')+
+        (g===false&&gi2>-1?'<p class="alt"><b>The stronger move:</b> '+esc(n.choices[gi2].label)+'</p>':''));}
+    if(x.kind==='multi'){var need=n.correct||[],sel=l.sel||[];
+      sec.push(h+(n.prompt?'<div class="sit">'+fmt(n.prompt)+'</div>':'')+'<ul class="ms">'+(n.options||[]).map(function(o,i){
+        var p=sel.indexOf(i)>-1,m=need.indexOf(i)>-1,mark=p&&m?'&#10003; You picked it, and it mattered':p?'&#10007; You picked it, but it did not matter':m?'&#9675; You missed this one':'Left out, rightly';
+        return '<li><b>'+esc(o.label)+'</b><br><span class="mk">'+mark+'</span>'+(o.why?'<br>'+esc(o.why):'')+'</li>';}).join('')+'</ul>');}
+    if(x.kind==='written'){var met=l.met||[],miss=[];
+      sec.push(h+(n.question?'<div class="sit">'+(n.speaker?'<b>'+esc(n.speaker)+':</b> ':'')+fmt(n.question)+'</div>':n.prompt?'<div class="sit">'+fmt(n.prompt)+'</div>':'')+
+        '<p><b>What you wrote</b></p><blockquote>'+esc(l.answer||'')+'</blockquote>'+
+        '<p class="mk">'+(l.tries||1)+' attempt'+((l.tries||1)>1?'s':'')+'</p><ul class="ms">'+
+        (n.criteria||[]).map(function(c,i){if(!met[i]&&c.coach)miss.push(c.coach);
+          return '<li>'+(met[i]?'&#10003; ':'&#9675; ')+esc(c.label)+'</li>';}).join('')+'</ul>'+
+        (miss.length?'<div class="cq trap"><b>To make it stronger</b><p>'+esc((n.coachLead||'Next time, ')+miss.join('; and '))+'.</p></div>':'')+
+        (n.model?'<details><summary>A model answer</summary><p>'+esc(n.model)+'</p></details>':''));}});
+  var rev=(e&&e.revealed||[]).map(function(p){return '<li><b>'+esc(p[0])+':</b> '+esc(p[1])+'</li>';}).join('');
+  var css=':root{--teal:#0E7C6B;--line:#CFDDEC;--surface:#F4F8FC;--deep:#FFFFFF;--ink:#10233B;--mute:#5C7288;--body:#22364F}'+
+    'body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:720px;margin:32px auto;padding:0 18px;color:#10233B;line-height:1.55;background:#fff}'+
+    'h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:30px 0 10px;border-bottom:1px solid #CFDDEC;padding-bottom:6px}h3{font-size:16px;margin:24px 0 6px}'+
+    '.m{color:#5C7288;margin:0 0 6px}.sit{color:#22364F;background:#F4F8FC;border-radius:8px;padding:10px 12px;white-space:pre-line}'+
+    '.cq{border-left:4px solid #6B6F8A;padding:6px 14px;margin:10px 0;background:#FAFBFD}.cq.good{border-left-color:#0E7C6B}.cq.trap{border-left-color:#E4613F}'+
+    '.cq p,.tx{margin:2px 0 8px;white-space:pre-line}.fl{white-space:normal;margin:6px 0 10px;padding-left:22px}details.fold{margin:6px 0 10px;border:1px solid #CFDDEC;border-radius:8px;white-space:normal}details.fold>summary{padding:6px 10px}.foldb{padding:2px 10px 4px;white-space:pre-line}u.ul{text-underline-offset:3px}.alt{color:#0E7C6B}blockquote{margin:6px 0;padding:8px 14px;border-left:3px solid #CFDDEC;white-space:pre-line;color:#22364F}'+
+    '.ms{padding-left:18px}.ms li{margin:6px 0}.mk{font-size:13px;color:#5C7288}details{margin:10px 0}summary{cursor:pointer;font-weight:600}'+
+    '.e{border:2px solid #10233B;border-radius:10px;padding:10px 16px;margin:20px 0}.e p{white-space:pre-line}.ft{margin-top:28px;font-size:13px}'+
+    '@media print{.pth .pa{height:12px}}'+PATHCSS;
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+
+    esc(s.title)+' - my report</title><style>'+css+'</style></head><body><h1>'+esc(s.title)+'</h1><p class="m">'+
+    esc(name||'')+(name?' - ':'')+esc(new Date().toLocaleDateString())+'</p>'+
+    (anchorOf(s)?'<p class="m">'+esc(anchorOf(s))+(s.behaviour?' - '+esc(s.behaviour):'')+'</p>':'')+
+    '<h2>Your path</h2>'+pathHTML(endKey,e)+'<h2>Step by step</h2>'+sec.join('')+
+    '<h2>How it ended</h2><div class="e"><b>'+esc((e&&e.title)||endKey)+'</b>'+(e&&e.moral?'<p><i>'+esc(e.moral)+'</i></p>':'')+
+    '<div class="tx">'+fmt((e&&e.verdict)||'')+'</div>'+(rev?'<ul>'+rev+'</ul>':'')+'</div>'+
+    '<p class="m ft">This file also carries your result code, so you can send it to your trainer for your Swanubhava Revelation.</p>'+
+    reportCodes(endKey,name)+'</body></html>';}
+/* v0.7.4: the saved report carries the result code and the card code, so a trainer can open the file in the Studio
+   and make the Revelation from it. Hidden: a data block, never run. Same content as the code in the send box. */
+function reportCodes(endKey,name){var o={v:1,code:resultCode(endKey,name)},c=cardCode(endKey,name);if(c)o.card=c;
+  return '<script type="application/json" id="pup-result">'+JSON.stringify(o).replace(/</g,'\\u003c')+'<'+'/script>';}
+
+/* =====================================================================
+   v0.7 REARVIEW - look back without going back.
+   Any screen, decision, notice, written card or ending can carry
+     "rearview":[{"from":"<node id>","show":"<what>","label":"optional heading"}]
+   show: text | image | post | people | block:<index or block id> | choice | picks
+   Only screens the learner has already passed in this run are shown (trainer view shows all, marked).
+   ===================================================================== */
+var RV_TIP_KEY='pup-rv-tip';
+function rvHas(n){return !!(n&&n.rearview&&n.rearview.length);}
+function deckHasRv(){var any=false;scenarios().forEach(function(s){[s.nodes||{},s.endings||{}].forEach(function(o){Object.keys(o).forEach(function(k){if(rvHas(o[k]))any=true;});});});return any;}
+function rvBtn(n){return rvItems(n).length?'<button data-aff="r" class="rvb" title="Look back at what you have already seen">Rearview</button>':'';}
+function rvNodeOf(id){var s=byId(S.sc)||{};return (s.nodes||{})[id]||(s.endings||{})[id]||null;}
+function rvStepLabel(n){var s=byId(S.sc)||{};return n&&typeof n.step==='number'&&s.steps?(s.steps[n.step]||''):'';}
+function rvLabelOf(id,show){var n=rvNodeOf(id)||{};
+  if(show==='choice')return 'Your choice'+(rvStepLabel(n)?' - '+rvStepLabel(n):'');
+  if(show==='picks')return 'What you picked'+(rvStepLabel(n)?' - '+rvStepLabel(n):'');
+  return n.title||n.eyebrow||rvStepLabel(n)||'Earlier';}
+function rvBlocksOf(n,show){var bl=(n&&n.blocks)||[];
+  if(show==='image'||show==='post'||show==='people')return bl.filter(function(b){return b.type===show;});
+  var m=/^block:(.+)$/.exec(show||'');if(!m)return [];
+  var k=m[1],byI=/^\d+$/.test(k)?bl[+k]:null,byId2=bl.filter(function(b){return b.id===k;})[0];return [byId2||byI].filter(Boolean);}
+function rvContent(it){var n=rvNodeOf(it.from);if(!n)return '';var sh=it.show||'text';
+  if(sh==='text'){var t=n.text||n.prompt||n.question||n.verdict||'';return t?'<div class="stext">'+fmt(t)+'</div>':'';}
+  if(sh==='choice'){var l=lastLog(it.from,'choice');if(!l||!n.choices||!n.choices[l.i])return '';var c=n.choices[l.i],cq=c.consequence||{};
+    return '<div class="you"><small>You chose</small>'+esc(c.label)+'</div>'+
+      (cq.text?'<div class="stext">'+(cq.title?'<strong>'+esc(cq.title)+'</strong>\n':'')+fmt(cq.text)+'</div>':'')+(cq.blocks||[]).map(blockHTML).join('');}
+  if(sh==='picks'){var lm=lastLog(it.from,'multi');if(!lm)return '';var sel=lm.sel||[];
+    return '<div class="you"><small>You picked</small>'+(sel.length?'<ul class="fl">'+sel.map(function(i){return '<li>'+esc((n.options[i]||{}).label||'')+'</li>';}).join('')+'</ul>':'Nothing')+'</div>';}
+  return rvBlocksOf(n,sh).map(blockHTML).join('');}
+/* what this screen's Rearview holds right now, grouped by where it came from */
+function rvItems(n){if(!rvHas(n))return [];var out=[],seen=S.seen||{},tr=isTrainer();
+  n.rearview.forEach(function(it){if(!it||!it.from)return;var ok=!!seen[it.from]||!!S.seenAll;if(!ok&&!tr)return;
+    var h=rvContent(it);if(!h&&(tr||S.seenAll)&&(!seen[it.from]||S.seenAll))h='<p class="rvnote">Fills from the learner\'s own run: in this preview the earlier screens were skipped.</p>';if(!h)return;
+    var lab=it.label||rvLabelOf(it.from,it.show),last=out[out.length-1];
+    if(last&&last.from===it.from&&last.label===lab)last.html+=h;else out.push({from:it.from,label:lab,html:h,unseen:!ok});});
+  return out;}
+function rvClose(ov,back){if(ov&&ov.parentNode)ov.parentNode.removeChild(ov);document.removeEventListener('keydown',ov._k);if(back&&back.focus)back.focus();}
+function openRearview(n,btn){var items=rvItems(n);if(!items.length)return;
+  S.rv=S.rv||{};S.rv[S.here||S.node||'end']=(S.rv[S.here||S.node||'end']||0)+1;
+  try{localStorage.setItem(RV_TIP_KEY,'1');}catch(x){}
+  var tip=stageEl.querySelector('.rvtip');if(tip)tip.parentNode.removeChild(tip);if(btn)btn.classList.remove('pulse');
+  var hasImg=items.some(function(x){return /figure class="blk img"/.test(x.html)&&/<img /.test(x.html);});
+  var ov=el('<div class="rvov" role="dialog" aria-modal="true" aria-labelledby="rvT"><div class="rvsh"><div class="rvhd"><div><h3 id="rvT">Rearview</h3>'+
+    '<p>What you have already seen, picked out for this moment.'+(hasImg?' Tap a picture to see it full size.':'')+' Close it to carry on from here.</p></div>'+
+    '<button class="rvx" type="button">Close</button></div><div class="rvbd">'+
+    items.map(function(x){return '<section class="rvg"><div class="rvl">'+esc(x.label)+(x.unseen?'<i>not seen yet in this run - trainer view</i>':'')+'</div>'+x.html+'</section>';}).join('')+
+    '</div></div></div>');
+  document.body.appendChild(ov);
+  var x=ov.querySelector('.rvx');x.focus();x.addEventListener('click',function(){rvClose(ov,btn);});
+  ov.addEventListener('click',function(e){if(e.target===ov)rvClose(ov,btn);
+    var im=e.target.closest&&e.target.closest('.rvg figure.blk.img img');if(im)rvZoom(im);});
+  ov._k=function(e){if(e.key==='Escape'&&!document.querySelector('.rvzoom'))rvClose(ov,btn);};document.addEventListener('keydown',ov._k);}
+function rvZoom(im){var z=el('<div class="rvzoom" role="dialog" aria-label="Picture, full size"><img alt=""><span>Tap to close</span></div>');
+  z.querySelector('img').src=im.src;z.querySelector('img').alt=im.alt||'';document.body.appendChild(z);
+  var k=function(e){if(e.key==='Escape')shut();};var shut=function(){if(z.parentNode)z.parentNode.removeChild(z);document.removeEventListener('keydown',k);};
+  z.addEventListener('click',shut);document.addEventListener('keydown',k);}
+/* the highlighter: the first Rearview a learner meets pulses and explains itself, until they use it once */
+function rvTip(n,bar){var b=bar.querySelector('.rvb');if(!b)return;var done=0;try{done=localStorage.getItem(RV_TIP_KEY)==='1';}catch(x){}
+  if(done||S.rvTipOff)return;b.classList.add('pulse');
+  var t=el('<div class="rvtip" role="note"><b>New: Rearview</b>Need to look at something again - a picture, the people, what you chose? Tap <strong>Rearview</strong>. It opens on top of this screen, so you lose nothing.'+
+    '<div class="row"><button class="y" type="button">Show me</button><button class="n" type="button">Got it</button></div></div>');
+  var ph=bar.closest('.phead');(ph||bar).insertAdjacentElement('afterend',t);
+  t.querySelector('.y').addEventListener('click',function(){openRearview(n,b);});
+  t.querySelector('.n').addEventListener('click',function(){S.rvTipOff=1;b.classList.remove('pulse');if(t.parentNode)t.parentNode.removeChild(t);});}
+
+/* ---------------------------- v0.7: browser Back ----------------------------
+   The engine has no Back button on purpose. A browser Back (or a swipe back) would drop the learner's run,
+   so the first one is caught and explained. Only in the learner's own tab, never inside a preview frame. */
+/* v0.7.2: keep a finished result on this device, in this browser only. Nothing leaves the device until the learner sends it.
+   Opening the same file again goes straight back to the ending. Never in trainer view or inside the Studio or builder preview.
+   Tied to the scenario's content, so a re-exported, changed scenario starts fresh. Kept for 30 days; Run it again clears it. */
+var KEEP_DAYS=30;
+function keepOn(){return !isTrainer()&&topWin();}
+function keepKey(id){var t=JSON.stringify(byId(id)||{}),h=5381,i;for(i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;
+  return 'pup-done:'+id+':'+(h>>>0).toString(36);}
+function keepDone(key){if(!keepOn())return false;
+  try{var st={};Object.keys(S).forEach(function(k){if(k!=='ending')st[k]=S[k];});
+    localStorage.setItem(keepKey(S.sc),JSON.stringify({k:key,at:Date.now(),S:st}));return true;}catch(x){return false;}}
+function forgetDone(id){try{localStorage.removeItem(keepKey(id));}catch(x){}}
+function resumeDone(id){if(!keepOn())return false;var rec=null,s=byId(id);
+  try{rec=JSON.parse(localStorage.getItem(keepKey(id))||'null');}catch(x){rec=null;}
+  if(!rec||!rec.S||!rec.k||!(s.endings||{})[rec.k])return false;
+  if(Date.now()-(rec.at||0)>KEEP_DAYS*864e5){forgetDone(id);return false;}
+  S=rec.S;S.sent=0;
+  document.getElementById('railTitle').textContent=s.title;
+  document.getElementById('railKicker').textContent=anchorOf(s)?(anchorOf(s)+(s.kicker?' - '+s.kicker:'')):(s.kicker||'');
+  hubEl.classList.add('hidden');playerEl.classList.remove('hidden');window.scrollTo(0,0);
+  var d=new Date(rec.at),when='';try{when=d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+', '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});}catch(x){when=d.toISOString().slice(0,16).replace('T',' ');}
+  showEnding(rec.k,s.endings[rec.k],when);return true;}
+var GUARD={on:false,leaving:false};
+function topWin(){try{return window.top===window;}catch(x){return false;}}
+function inRun(){return !!(S&&S.sc&&playerEl&&!playerEl.classList.contains('hidden')&&(S.log.length||S.here));}
+function guardOn(){if(GUARD.on||!topWin())return;try{history.pushState({pup:1},'',location.href);GUARD.on=true;}catch(x){}}
+window.addEventListener('popstate',function(){if(!GUARD.on||GUARD.leaving)return;
+  if(!inRun()||(S.ending&&S.kept)){GUARD.leaving=true;history.back();return;}
+  try{history.pushState({pup:1},'',location.href);}catch(x){}showLeave();});
+window.addEventListener('beforeunload',function(e){if(GUARD.leaving||!topWin()||!inRun()||(S.ending&&(S.sent||S.kept)))return;e.preventDefault();e.returnValue='';return '';});
+function showLeave(){if(document.querySelector('.lvov'))return;var rv=deckHasRv();
+  var ov=el('<div class="rvov lvov" role="alertdialog" aria-modal="true" aria-labelledby="lvT"><div class="rvsh lvbox"><div class="rvhd"><div><h3 id="lvT">Your progress will be lost</h3></div></div><div class="rvbd">'+
+    'If you go back, everything you have done in this scenario is lost and you start again from the first screen.<br><br>'+
+    'To look at what has happened so far, stay here and use '+(rv?'<strong>Rearview</strong> or ':'')+'<strong>Briefing</strong> at the top of the screen.'+
+    '<div class="row"><button class="stay" type="button">Stay and carry on</button><button class="go" type="button">Leave anyway</button></div></div></div></div>');
+  document.body.appendChild(ov);var st=ov.querySelector('.stay');st.focus();
+  var k=function(e){if(e.key==='Escape')stay();};var stay=function(){if(ov.parentNode)ov.parentNode.removeChild(ov);document.removeEventListener('keydown',k);};
+  st.addEventListener('click',stay);document.addEventListener('keydown',k);
+  ov.querySelector('.go').addEventListener('click',function(){GUARD.leaving=true;stay();history.go(-2);});}
+if(VIEW==='trainer')document.getElementById('deckTitle').insertAdjacentHTML('afterend','<span class="tview">Trainer view</span>');
+
+renderHub();
+</script>
+</body>
+</html>

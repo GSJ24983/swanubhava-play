@@ -42,6 +42,9 @@ main{flex:1}
 .soon{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .soon div{border:1.5px dashed var(--rule);border-radius:10px;padding:14px 16px;color:var(--ink-soft);font-size:14px}
 .soon b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.door{margin-top:36px;background:var(--paper-2);border:1px solid var(--rule);border-radius:10px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.door .sec-h{font-size:20px}.door .sec-p{margin-top:4px}
+.door>a{font-weight:700;text-decoration:none;white-space:nowrap}.door>a:hover{text-decoration:underline}
 /* catalogue */
 .cat{margin-top:56px;margin-bottom:10px;padding-top:30px;border-top:1px solid var(--line)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;font-size:13px;color:var(--ink-soft)}
@@ -111,6 +114,14 @@ footer .copy{margin-top:8px;font-size:12px}
     <div><b>Free scenario 2</b>Coming mid-December</div>
     <div><b>Free scenario 3</b>Coming early January</div>
   </div>
+</div>
+
+<div class="wrap">
+  <section class="door" aria-labelledby="sess-h">
+    <div><p class="eyebrow">From the room</p><h2 class="sec-h" id="sess-h">Sessions I&rsquo;ve run</h2>
+    <p class="sec-p">Replay a session: the deck, and the scenario the room played.</p></div>
+    <a href="sessions.html">See the sessions &rarr;</a>
+  </section>
 </div>
 
 <section class="wide cat" aria-labelledby="all-h">
